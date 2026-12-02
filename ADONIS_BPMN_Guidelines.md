@@ -387,6 +387,26 @@ Lanes (Schwimmbahnen) innerhalb eines Pools repräsentieren **Rollen** oder **Or
 - **Nicht** nach Personen, sondern nach Funktionen benennen
 - Lanes im Organisations-Pool sind typisch; Kunde-Pool hat oft nur eine Lane
 
+### Zwischenereignis bei Lane-Wechsel (OBLIGATORISCH)
+- Wechselt der Sequenzfluss innerhalb eines Pools die Lane, wird in der **übernehmenden Lane** ein **untypisiertes Zwischenereignis** gesetzt (`intermediateThrowEvent` ohne Event-Definition).
+- Benennung: Objekt + Partizip Perfekt; das Ereignis beschreibt den übergebenen Zustand (z. B. „Antrag geprüft“).
+- Ablauf: Element der abgebenden Lane → Zwischenereignis → erstes Element der übernehmenden Lane.
+- Das Zwischenereignis wird per `flowNodeRef` der übernehmenden Lane zugeordnet und auf deren Event-Y-Koordinate platziert.
+- Entfällt, wenn das erste Element in der übernehmenden Lane bereits ein Ereignis ist (Zwischen- oder Endereignis).
+- Gilt nicht für Wechsel zwischen Pools; dort werden Nachrichtenflüsse verwendet (Kap. 8).
+
+```xml
+<lane name="Sachgebietsleitung" id="_[UUID]">
+  <flowNodeRef>_[EVENT_UUID]</flowNodeRef>
+  <flowNodeRef>_[TASK3_UUID]</flowNodeRef>
+</lane>
+<!-- ... -->
+<intermediateThrowEvent name="Antrag geprüft" id="_[EVENT_UUID]">
+  <incoming>_[FLOW_TASK2_EVENT_UUID]</incoming>
+  <outgoing>_[FLOW_EVENT_TASK3_UUID]</outgoing>
+</intermediateThrowEvent>
+```
+
 ---
 
 ## 14. Mehrere Lanes pro Pool (Multi-Lane-Layout)
@@ -479,4 +499,5 @@ Bei mehr als 2 Lanes kann die Pool-Höhe proportional vergrößert werden. Die Y
 - [ ] Message Flows zwischen Pools definiert
 - [ ] Start-/End-Events für jeden Pool vorhanden
 - [ ] Lanes mit Rollen-/Funktionsbezeichnungen
+- [ ] Jeder Lane-Wechsel hat ein untypisiertes Zwischenereignis in der übernehmenden Lane (Kap. 13)
 - [ ] e2e-Perspektive: Prozess beginnt und endet beim Kunden

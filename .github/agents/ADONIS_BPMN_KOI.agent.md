@@ -41,6 +41,7 @@ Wenn der Nutzer einen Prozessnamen nennt, erstelle eine strukturierte Prozessbes
   - Akteur in Klammern (Organisation, IT, oder Kunde)
   - Kurze Beschreibung der Aktivitaet
   - Bei Nachrichtenaustausch: Notation "Akteur → Akteur" (z.B. "Organisation → IT")
+  - Bei Lane-Wechsel: Zwischenereignis als eigenen Eintrag mit Lane ausweisen
 - **Endereignis**: Im Perfekt oder als Zustand (z.B. "Antrag bearbeitet", "Prozess abgeschlossen")
 
 #### Prozessbeschreibungs-Regeln:
@@ -96,6 +97,7 @@ Wenn der Nutzer die Erstellung eines BPMN-Modells bestaetigt:
   - `<task>` fuer alle Aktivitaeten (generisch, ADONIS-kompatibel)
   - `<startEvent>` / `<endEvent>` fuer Prozessstart/-ende
   - `<messageEventDefinition>` fuer Message-Start-Events (bei Pool-uebergreifendem Nachrichtenempfang)
+  - `<intermediateThrowEvent>` ohne Event-Definition bei jedem Lane-Wechsel (OBLIGATORISCH): untypisiertes Zwischenereignis in der uebernehmenden Lane, benannt mit Objekt + Partizip Perfekt (siehe `ADONIS_BPMN_Guidelines.md` Kap. 13)
 - **Message Flows**:
   - Kunde ↔ Organisation: Antrag und Bescheid
   - Organisation ↔ IT: Datenanfragen und -antworten

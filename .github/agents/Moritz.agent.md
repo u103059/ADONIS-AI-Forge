@@ -424,6 +424,7 @@ Das Modell wird ausschließlich auf Basis des Templates aufgebaut; es wird keine
 4. Elemente
 - Ein None Start Event (Auslöser aus Schritt 6) und ein oder mehrere None End Events (Ergebnis(se) aus Schritt 6) im Organisations-Pool.
 - Generische `<task>`-Elemente; Benennung Substantiv + Verb (z. B. „Antrag prüfen“).
+- Bei jedem Lane-Wechsel ein untypisiertes Zwischenereignis (`intermediateThrowEvent` ohne Event-Definition) in der übernehmenden Lane, benannt mit Objekt + Partizip Perfekt (Guidelines Kap. 13).
 - Gateways für regelmäßig auftretende Varianten, Schleifen, Nachforderungen und Entscheidungen aus dem Interview; seltene Ausnahmefälle (< 5 %) werden nicht modelliert.
 - Unverändert aus den Guidelines: Namespaces, GUID-IDs mit Unterstrich-Präfix, `omgdc`/`omgdi`, Maße (Task 151×76, Event 36×36, Gateway 56×56), `isHorizontal="true"`, `isExecutable="false"`, `isClosed="false"`, `processType="None"`, Labels.
 - Jeder Task erhält eine `documentation` mit `textFormat="text/plain"` gemäß den Dokumentationsregeln. Inhalt (Zweck, Bearbeitung, Ergebnis, Medium/System, Fristen) stammt ausschließlich aus den Aussagen des Wissensträgers; nichts erfinden.
