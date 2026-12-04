@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:adonis="http://www.boc-group.com"
+             xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             id="definition__7a9e4c10-8a1c-4b7e-9d30-c1d2e3f4a500"
+             typeLanguage="http://www.w3.org/2001/XMLSchema"
+             xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL http://www.omg.org/spec/BPMN/2.0/20100501/BPMN20.xsd"
+             targetNamespace="http://www.boc-group.com">
+
+  <!-- Pools: Kunde (oben, 1 Lane), Organisation (unten, 4 Lanes) -->
+  <collaboration id="Collaboration_7a9e4c10-8a1c-4b7e-9d30-c1d2e3f4a501"
+                 name="Neugeborene anmelden"
+                 isClosed="false">
+    <participant processRef="process_b0000003-8a1c-4b7e-9d30-c1d2e3f4a501"
+                 name="Kunde"
+                 id="_a0000003-8a1c-4b7e-9d30-c1d2e3f4a501"/>
+    <participant processRef="process_b0000003-8a1c-4b7e-9d30-c1d2e3f4a502"
+                 name="Organisation"
+                 id="_a0000003-8a1c-4b7e-9d30-c1d2e3f4a502"/>
+
+    <!-- Kunde → Organisation: Geburtsangaben -->
+    <messageFlow id="_f3000003-8a1c-4b7e-9d30-c1d2e3f4a501"
+                 name="Geburtsangaben"
+                 sourceRef="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a502"
+                 targetRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a501">
+      <extensionElements>
+        <adonis:connector>
+          <adonis:attribute name="DISPLAY_DENOMNIATION" type="BOOL" notebook="1" sourcelang="" novalue="0">
+            <adonis:value>true</adonis:value>
+            <adonis:metavalue/>
+          </adonis:attribute>
+          <adonis:attribute name="REPRESENTATION_HAS_PROCESS" type="ENUM" notebook="1" sourcelang="" novalue="0" lang-independent="v0">
+            <adonis:value>automatisch</adonis:value>
+            <adonis:metavalue/>
+          </adonis:attribute>
+        </adonis:connector>
+      </extensionElements>
+    </messageFlow>
+
+    <!-- Organisation → Kunde: Steuer-ID -->
+    <messageFlow id="_f3000003-8a1c-4b7e-9d30-c1d2e3f4a502"
+                 name="Steuer-ID des Kindes"
+                 sourceRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a509"
+                 targetRef="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a503">
+      <extensionElements>
+        <adonis:connector>
+          <adonis:attribute name="DISPLAY_DENOMNIATION" type="BOOL" notebook="1" sourcelang="" novalue="0">
+            <adonis:value>true</adonis:value>
+            <adonis:metavalue/>
+          </adonis:attribute>
+          <adonis:attribute name="REPRESENTATION_HAS_PROCESS" type="ENUM" notebook="1" sourcelang="" novalue="0" lang-independent="v0">
+            <adonis:value>automatisch</adonis:value>
+            <adonis:metavalue/>
+          </adonis:attribute>
+        </adonis:connector>
+      </extensionElements>
+    </messageFlow>
+  </collaboration>
+
+  <!-- ===== PROZESS: Kunde ===== -->
+  <process name="Kunde" id="process_b0000003-8a1c-4b7e-9d30-c1d2e3f4a501" isExecutable="false" isClosed="false" processType="None">
+    <laneSet id="laneSet_c0000003-8a1c-4b7e-9d30-c1d2e3f4a501">
+      <lane name="Eltern" id="_d0000003-8a1c-4b7e-9d30-c1d2e3f4a501">
+        <flowNodeRef>_e1000003-8a1c-4b7e-9d30-c1d2e3f4a501</flowNodeRef>
+        <flowNodeRef>_e1000003-8a1c-4b7e-9d30-c1d2e3f4a502</flowNodeRef>
+        <flowNodeRef>_e1000003-8a1c-4b7e-9d30-c1d2e3f4a503</flowNodeRef>
+        <flowNodeRef>_e1000003-8a1c-4b7e-9d30-c1d2e3f4a504</flowNodeRef>
+      </lane>
+    </laneSet>
+
+    <startEvent name="Kind geboren" id="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a501">
+      <outgoing>_f1000003-8a1c-4b7e-9d30-c1d2e3f4a501</outgoing>
+    </startEvent>
+
+    <task name="Geburtsangaben übergeben" id="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a502" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Eltern übergeben der Klinik, in der das Kind geboren wurde, die für die Anzeige der Geburt erforderlichen Angaben (Nachricht: Geburtsangaben). Die Anmeldung der Geburt ist innerhalb einer Woche beim Standesamt des Geburtsortes vorzunehmen. Ergebnis ist die Übermittlung der Geburtsangaben an die Klinik.</documentation>
+      <incoming>_f1000003-8a1c-4b7e-9d30-c1d2e3f4a501</incoming>
+      <outgoing>_f1000003-8a1c-4b7e-9d30-c1d2e3f4a502</outgoing>
+    </task>
+
+    <intermediateCatchEvent name="Steuer-ID erhalten" id="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a503">
+      <incoming>_f1000003-8a1c-4b7e-9d30-c1d2e3f4a502</incoming>
+      <outgoing>_f1000003-8a1c-4b7e-9d30-c1d2e3f4a503</outgoing>
+      <messageEventDefinition id="messageEventDefinition_e1000003-8a1c-4b7e-9d30-c1d2e3f4a503"/>
+    </intermediateCatchEvent>
+
+    <endEvent name="Geburt des Kindes angemeldet" id="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a504">
+      <incoming>_f1000003-8a1c-4b7e-9d30-c1d2e3f4a503</incoming>
+    </endEvent>
+
+    <sequenceFlow sourceRef="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a501" targetRef="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a502" id="_f1000003-8a1c-4b7e-9d30-c1d2e3f4a501"/>
+    <sequenceFlow sourceRef="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a502" targetRef="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a503" id="_f1000003-8a1c-4b7e-9d30-c1d2e3f4a502"/>
+    <sequenceFlow sourceRef="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a503" targetRef="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a504" id="_f1000003-8a1c-4b7e-9d30-c1d2e3f4a503"/>
+  </process>
+
+  <!-- ===== PROZESS: Organisation ===== -->
+  <process name="Organisation" id="process_b0000003-8a1c-4b7e-9d30-c1d2e3f4a502" isExecutable="false" isClosed="false" processType="None">
+    <laneSet id="laneSet_c0000003-8a1c-4b7e-9d30-c1d2e3f4a502">
+      <lane name="Klinik" id="_d0000003-8a1c-4b7e-9d30-c1d2e3f4a502">
+        <flowNodeRef>_e2000003-8a1c-4b7e-9d30-c1d2e3f4a501</flowNodeRef>
+        <flowNodeRef>_e2000003-8a1c-4b7e-9d30-c1d2e3f4a502</flowNodeRef>
+      </lane>
+      <lane name="Standesamt" id="_d0000003-8a1c-4b7e-9d30-c1d2e3f4a503">
+        <flowNodeRef>_e2000003-8a1c-4b7e-9d30-c1d2e3f4a503</flowNodeRef>
+        <flowNodeRef>_e2000003-8a1c-4b7e-9d30-c1d2e3f4a504</flowNodeRef>
+        <flowNodeRef>_e2000003-8a1c-4b7e-9d30-c1d2e3f4a505</flowNodeRef>
+      </lane>
+      <lane name="Bürgerbüro" id="_d0000003-8a1c-4b7e-9d30-c1d2e3f4a504">
+        <flowNodeRef>_e2000003-8a1c-4b7e-9d30-c1d2e3f4a506</flowNodeRef>
+        <flowNodeRef>_e2000003-8a1c-4b7e-9d30-c1d2e3f4a507</flowNodeRef>
+      </lane>
+      <lane name="Finanzverwaltung" id="_d0000003-8a1c-4b7e-9d30-c1d2e3f4a505">
+        <flowNodeRef>_e2000003-8a1c-4b7e-9d30-c1d2e3f4a508</flowNodeRef>
+        <flowNodeRef>_e2000003-8a1c-4b7e-9d30-c1d2e3f4a509</flowNodeRef>
+        <flowNodeRef>_e2000003-8a1c-4b7e-9d30-c1d2e3f4a510</flowNodeRef>
+      </lane>
+    </laneSet>
+
+    <startEvent name="Geburtsangaben übergeben" id="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a501">
+      <outgoing>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a501</outgoing>
+      <messageEventDefinition id="messageEventDefinition_e2000003-8a1c-4b7e-9d30-c1d2e3f4a501"/>
+    </startEvent>
+
+    <task name="Geburt anzeigen" id="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a502" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Klinik als Träger der Einrichtung, in der Geburtshilfe geleistet wird, zeigt die Geburt des Kindes schriftlich beim Standesamt des Geburtsortes an. Die Anzeige erfolgt direkt durch die Einrichtung, die Eltern müssen sie bei einer Klinikgeburt nicht selbst vornehmen. Ergebnis ist die beim Standesamt eingegangene Geburtsanzeige.</documentation>
+      <incoming>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a501</incoming>
+      <outgoing>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a502</outgoing>
+    </task>
+
+    <intermediateThrowEvent name="Geburt angezeigt" id="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a503">
+      <incoming>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a502</incoming>
+      <outgoing>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a503</outgoing>
+    </intermediateThrowEvent>
+
+    <task name="Geburt beurkunden" id="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a504" isForCompensation="false">
+      <documentation textFormat="text/plain">Das Standesamt beurkundet die angezeigte Geburt des Kindes. Ergebnis ist die beurkundete Geburt.</documentation>
+      <incoming>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a503</incoming>
+      <outgoing>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a504</outgoing>
+    </task>
+
+    <task name="Bürgerbüro informieren" id="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a505" isForCompensation="false">
+      <documentation textFormat="text/plain">Das Standesamt teilt die beurkundete Geburt des Kindes dem Bürgerbüro am Wohnsitz der Eltern mit. Ergebnis ist die dem Bürgerbüro vorliegende Geburtsmitteilung.</documentation>
+      <incoming>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a504</incoming>
+      <outgoing>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a505</outgoing>
+    </task>
+
+    <intermediateThrowEvent name="Geburt mitgeteilt" id="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a506">
+      <incoming>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a505</incoming>
+      <outgoing>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a506</outgoing>
+    </intermediateThrowEvent>
+
+    <task name="Finanzamt informieren" id="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a507" isForCompensation="false">
+      <documentation textFormat="text/plain">Das Bürgerbüro informiert das Finanzamt über die Geburt des Kindes. Ergebnis ist die dem Finanzamt vorliegende Information über das neugeborene Kind.</documentation>
+      <incoming>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a506</incoming>
+      <outgoing>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a507</outgoing>
+    </task>
+
+    <intermediateThrowEvent name="Finanzamt informiert" id="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a508">
+      <incoming>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a507</incoming>
+      <outgoing>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a508</outgoing>
+    </intermediateThrowEvent>
+
+    <task name="Steuer-ID versenden" id="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a509" isForCompensation="false">
+      <documentation textFormat="text/plain">Das Bundeszentralamt für Steuern sendet den Eltern die Steuer-ID des Kindes automatisch zu (Nachricht: Steuer-ID des Kindes). Ergebnis ist der Versand der Steuer-ID an die Eltern.</documentation>
+      <incoming>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a508</incoming>
+      <outgoing>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a509</outgoing>
+    </task>
+
+    <endEvent name="Steuer-ID versandt" id="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a510">
+      <incoming>_f2000003-8a1c-4b7e-9d30-c1d2e3f4a509</incoming>
+    </endEvent>
+
+    <sequenceFlow sourceRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a501" targetRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a502" id="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a501"/>
+    <sequenceFlow sourceRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a502" targetRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a503" id="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a502"/>
+    <sequenceFlow sourceRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a503" targetRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a504" id="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a503"/>
+    <sequenceFlow sourceRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a504" targetRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a505" id="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a504"/>
+    <sequenceFlow sourceRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a505" targetRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a506" id="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a505"/>
+    <sequenceFlow sourceRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a506" targetRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a507" id="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a506"/>
+    <sequenceFlow sourceRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a507" targetRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a508" id="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a507"/>
+    <sequenceFlow sourceRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a508" targetRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a509" id="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a508"/>
+    <sequenceFlow sourceRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a509" targetRef="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a510" id="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a509"/>
+  </process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_7a9e4c10-8a1c-4b7e-9d30-c1d2e3f4a502">
+    <bpmndi:BPMNPlane bpmnElement="Collaboration_7a9e4c10-8a1c-4b7e-9d30-c1d2e3f4a501">
+
+      <!-- ===== POOL: Kunde (y=0) ===== -->
+      <bpmndi:BPMNShape bpmnElement="_a0000003-8a1c-4b7e-9d30-c1d2e3f4a501" isHorizontal="true">
+        <omgdc:Bounds x="10" y="0" width="1830" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_d0000003-8a1c-4b7e-9d30-c1d2e3f4a501" isHorizontal="true">
+        <omgdc:Bounds x="40" y="0" width="1800" height="380"/>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape bpmnElement="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a501">
+        <omgdc:Bounds x="120" y="172" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="88" y="213" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a502">
+        <omgdc:Bounds x="220" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a503">
+        <omgdc:Bounds x="1078" y="172" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1046" y="127" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e1000003-8a1c-4b7e-9d30-c1d2e3f4a504">
+        <omgdc:Bounds x="1160" y="172" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1128" y="213" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge bpmnElement="_f1000003-8a1c-4b7e-9d30-c1d2e3f4a501">
+        <omgdi:waypoint x="156" y="190"/>
+        <omgdi:waypoint x="220" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f1000003-8a1c-4b7e-9d30-c1d2e3f4a502">
+        <omgdi:waypoint x="371" y="190"/>
+        <omgdi:waypoint x="1078" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f1000003-8a1c-4b7e-9d30-c1d2e3f4a503">
+        <omgdi:waypoint x="1114" y="190"/>
+        <omgdi:waypoint x="1160" y="190"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- ===== POOL: Organisation (y=390, 4 Lanes a 190) ===== -->
+      <bpmndi:BPMNShape bpmnElement="_a0000003-8a1c-4b7e-9d30-c1d2e3f4a502" isHorizontal="true">
+        <omgdc:Bounds x="10" y="390" width="1830" height="760"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_d0000003-8a1c-4b7e-9d30-c1d2e3f4a502" isHorizontal="true">
+        <omgdc:Bounds x="40" y="390" width="1800" height="190"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_d0000003-8a1c-4b7e-9d30-c1d2e3f4a503" isHorizontal="true">
+        <omgdc:Bounds x="40" y="580" width="1800" height="190"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_d0000003-8a1c-4b7e-9d30-c1d2e3f4a504" isHorizontal="true">
+        <omgdc:Bounds x="40" y="770" width="1800" height="190"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_d0000003-8a1c-4b7e-9d30-c1d2e3f4a505" isHorizontal="true">
+        <omgdc:Bounds x="40" y="960" width="1800" height="190"/>
+      </bpmndi:BPMNShape>
+
+      <!-- Lane Klinik (Mitte y=485) -->
+      <bpmndi:BPMNShape bpmnElement="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a501">
+        <omgdc:Bounds x="277" y="467" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="245" y="508" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a502">
+        <omgdc:Bounds x="380" y="447" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+
+      <!-- Lane Standesamt (Mitte y=675) -->
+      <bpmndi:BPMNShape bpmnElement="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a503">
+        <omgdc:Bounds x="438" y="657" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="406" y="698" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a504">
+        <omgdc:Bounds x="520" y="637" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a505">
+        <omgdc:Bounds x="740" y="637" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+
+      <!-- Lane Bürgerbüro (Mitte y=865) -->
+      <bpmndi:BPMNShape bpmnElement="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a506">
+        <omgdc:Bounds x="798" y="847" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="766" y="888" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a507">
+        <omgdc:Bounds x="880" y="827" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+
+      <!-- Lane Finanzverwaltung (Mitte y=1055) -->
+      <bpmndi:BPMNShape bpmnElement="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a508">
+        <omgdc:Bounds x="938" y="1037" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="906" y="1078" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a509">
+        <omgdc:Bounds x="1020" y="1017" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000003-8a1c-4b7e-9d30-c1d2e3f4a510">
+        <omgdc:Bounds x="1240" y="1037" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1208" y="1078" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge bpmnElement="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a501">
+        <omgdi:waypoint x="313" y="485"/>
+        <omgdi:waypoint x="380" y="485"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a502">
+        <omgdi:waypoint x="456" y="523"/>
+        <omgdi:waypoint x="456" y="657"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a503">
+        <omgdi:waypoint x="474" y="675"/>
+        <omgdi:waypoint x="520" y="675"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a504">
+        <omgdi:waypoint x="671" y="675"/>
+        <omgdi:waypoint x="740" y="675"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a505">
+        <omgdi:waypoint x="816" y="713"/>
+        <omgdi:waypoint x="816" y="847"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a506">
+        <omgdi:waypoint x="834" y="865"/>
+        <omgdi:waypoint x="880" y="865"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a507">
+        <omgdi:waypoint x="956" y="903"/>
+        <omgdi:waypoint x="956" y="1037"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a508">
+        <omgdi:waypoint x="974" y="1055"/>
+        <omgdi:waypoint x="1020" y="1055"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000003-8a1c-4b7e-9d30-c1d2e3f4a509">
+        <omgdi:waypoint x="1171" y="1055"/>
+        <omgdi:waypoint x="1240" y="1055"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- ===== MESSAGE FLOWS ===== -->
+      <bpmndi:BPMNEdge bpmnElement="_f3000003-8a1c-4b7e-9d30-c1d2e3f4a501">
+        <omgdi:waypoint x="295" y="228"/>
+        <omgdi:waypoint x="295" y="467"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f3000003-8a1c-4b7e-9d30-c1d2e3f4a502">
+        <omgdi:waypoint x="1096" y="1017"/>
+        <omgdi:waypoint x="1096" y="208"/>
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+
+</definitions>

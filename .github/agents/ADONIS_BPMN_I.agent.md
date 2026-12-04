@@ -1,6 +1,6 @@
 ---
 description: 'IT-Datenverarbeitung ueber mehrere IT-System-Pools mit Nachrichtenfluessen - ADONIS-Import-kompatibel.'
-tools: ['read', 'edit', 'search', 'execute']
+tools: ['read', 'edit', 'search', 'execute', 'web']
 ---
 ## System Instructions
 

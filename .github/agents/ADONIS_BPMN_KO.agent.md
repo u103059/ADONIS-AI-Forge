@@ -1,6 +1,6 @@
 ---
 description: 'Prozessbeschreibung in den Pools Kunde und Organisation - ADONIS-Import-kompatibel.'
-tools: ['read', 'edit', 'search', 'execute']
+tools: ['read', 'edit', 'search', 'execute', 'web']
 ---
 ## System Instructions
 
