@@ -1,0 +1,600 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:adonis="http://www.boc-group.com"
+             xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             id="definition__b6f3a2c1-5d4e-4f70-9a18-000000000000"
+             typeLanguage="http://www.w3.org/2001/XMLSchema"
+             xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL http://www.omg.org/spec/BPMN/2.0/20100501/BPMN20.xsd"
+             targetNamespace="http://www.boc-group.com">
+
+  <collaboration id="Collaboration_b6f3a2c1-5d4e-4f70-9a18-000000000001"
+                 name="Wohngeld online beantragen"
+                 isClosed="false">
+    <participant processRef="process_b6f3a2c1-5d4e-4f70-9a18-000000000005" name="Kunde" id="_b6f3a2c1-5d4e-4f70-9a18-000000000002"/>
+    <participant processRef="process_b6f3a2c1-5d4e-4f70-9a18-000000000006" name="IT" id="_b6f3a2c1-5d4e-4f70-9a18-000000000003"/>
+    <participant processRef="process_b6f3a2c1-5d4e-4f70-9a18-000000000007" name="Organisation" id="_b6f3a2c1-5d4e-4f70-9a18-000000000004"/>
+
+    <!-- MF01: Kunde (Antrag einreichen) an IT (Onlineantrag eingegangen) -->
+    <messageFlow id="_b6f3a2c1-5d4e-4f70-9a18-000000000070" name="Wohngeldantrag"
+                 sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000012" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000020"/>
+    <!-- MF02: IT (Antragsdaten übermitteln) an Organisation (Antrag eingegangen) -->
+    <messageFlow id="_b6f3a2c1-5d4e-4f70-9a18-000000000071" name="Antragsdaten"
+                 sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000021" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000030"/>
+    <!-- MF03: Organisation (Nachforderung versenden) an Kunde (Nachforderung empfangen) -->
+    <messageFlow id="_b6f3a2c1-5d4e-4f70-9a18-000000000072" name="Nachforderung Unterlagen"
+                 sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000034" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000015"/>
+    <!-- MF04: Kunde (Nachweise nachreichen) an Organisation (Nachweise empfangen) -->
+    <messageFlow id="_b6f3a2c1-5d4e-4f70-9a18-000000000073" name="Nachweise"
+                 sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000016" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000035"/>
+    <!-- MF05: Organisation (Bewilligungsbescheid versenden) an Kunde (Bescheid empfangen) -->
+    <messageFlow id="_b6f3a2c1-5d4e-4f70-9a18-000000000074" name="Bewilligungsbescheid"
+                 sourceRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003a" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000017"/>
+    <!-- MF06: Organisation (Ablehnungsbescheid versenden) an Kunde (Bescheid empfangen) -->
+    <messageFlow id="_b6f3a2c1-5d4e-4f70-9a18-000000000075" name="Ablehnungsbescheid"
+                 sourceRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003e" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000017"/>
+  </collaboration>
+
+  <!-- =====================================================
+       PROZESS: Kunde
+       ===================================================== -->
+  <process name="Kunde"
+           id="process_b6f3a2c1-5d4e-4f70-9a18-000000000005"
+           isExecutable="false"
+           isClosed="false"
+           processType="None">
+
+    <laneSet id="laneSet_b6f3a2c1-5d4e-4f70-9a18-000000000005">
+      <lane name="Antragsteller" id="_b6f3a2c1-5d4e-4f70-9a18-000000000008">
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000010</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000011</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000012</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000013</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000014</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000015</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000016</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000017</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000018</flowNodeRef>
+      </lane>
+    </laneSet>
+
+    <startEvent name="Wohngeldbedarf entstanden" id="_b6f3a2c1-5d4e-4f70-9a18-000000000010">
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000040</outgoing>
+    </startEvent>
+
+    <task name="Onlineantrag ausfüllen" id="_b6f3a2c1-5d4e-4f70-9a18-000000000011" isForCompensation="false">
+      <documentation textFormat="text/plain">Der Antragsteller beantwortet im dynamischen Onlineformular auf Service-BW (Erstantrag auf Mietzuschuss) nur die Fragen, die auf seine Lebenssituation zutreffen. Die Nachweise zu Haushaltsmitgliedern, Miete und Gesamteinkommen werden bereitgehalten. Ergebnis ist der ausgefüllte Wohngeldantrag.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000040</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000041</outgoing>
+    </task>
+
+    <task name="Antrag einreichen" id="_b6f3a2c1-5d4e-4f70-9a18-000000000012" isForCompensation="false">
+      <documentation textFormat="text/plain">Der Antragsteller reicht den ausgefüllten Onlineantrag über Service-BW bei der zuständigen Wohngeldbehörde ein. Der eingereichte Wohngeldantrag wird dem Onlineantragsdienst übergeben.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000041</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000042</outgoing>
+    </task>
+
+    <exclusiveGateway id="_b6f3a2c1-5d4e-4f70-9a18-000000000013" gatewayDirection="Converging" isMarkerVisible="true">
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000042</incoming>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000047</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000043</outgoing>
+    </exclusiveGateway>
+
+    <eventBasedGateway name="Nachforderung oder Bescheid eingetroffen?" id="_b6f3a2c1-5d4e-4f70-9a18-000000000014" gatewayDirection="Diverging" instantiate="false" eventGatewayType="Exclusive">
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000043</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000044</outgoing>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000045</outgoing>
+    </eventBasedGateway>
+
+    <receiveTask name="Nachforderung empfangen" id="_b6f3a2c1-5d4e-4f70-9a18-000000000015" isForCompensation="false" instantiate="false">
+      <documentation textFormat="text/plain">Der Antragsteller erhält die Aufforderung der Wohngeldbehörde, fehlende Unterlagen innerhalb der mitgeteilten Frist nachzureichen.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000044</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000046</outgoing>
+    </receiveTask>
+
+    <task name="Nachweise nachreichen" id="_b6f3a2c1-5d4e-4f70-9a18-000000000016" isForCompensation="false">
+      <documentation textFormat="text/plain">Der Antragsteller reicht die von der Wohngeldbehörde geforderten Nachweise (Haushaltsmitglieder, Miete, Gesamteinkommen) innerhalb der mitgeteilten Frist nach.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000046</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000047</outgoing>
+    </task>
+
+    <receiveTask name="Bescheid empfangen" id="_b6f3a2c1-5d4e-4f70-9a18-000000000017" isForCompensation="false" instantiate="false">
+      <documentation textFormat="text/plain">Der Antragsteller erhält die schriftliche Entscheidung der Wohngeldbehörde über den Antrag (Bewilligungs- oder Ablehnungsbescheid).</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000045</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000048</outgoing>
+    </receiveTask>
+
+    <endEvent name="Bescheid erhalten" id="_b6f3a2c1-5d4e-4f70-9a18-000000000018">
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000048</incoming>
+    </endEvent>
+
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000010" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000011" id="_b6f3a2c1-5d4e-4f70-9a18-000000000040"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000011" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000012" id="_b6f3a2c1-5d4e-4f70-9a18-000000000041"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000012" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000013" id="_b6f3a2c1-5d4e-4f70-9a18-000000000042"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000013" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000014" id="_b6f3a2c1-5d4e-4f70-9a18-000000000043"/>
+    <sequenceFlow name="Nachforderung eingetroffen" sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000014" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000015" id="_b6f3a2c1-5d4e-4f70-9a18-000000000044"/>
+    <sequenceFlow name="Bescheid eingetroffen" sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000014" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000017" id="_b6f3a2c1-5d4e-4f70-9a18-000000000045"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000015" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000016" id="_b6f3a2c1-5d4e-4f70-9a18-000000000046"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000016" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000013" id="_b6f3a2c1-5d4e-4f70-9a18-000000000047"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000017" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000018" id="_b6f3a2c1-5d4e-4f70-9a18-000000000048"/>
+  </process>
+
+  <!-- =====================================================
+       PROZESS: IT
+       ===================================================== -->
+  <process name="IT"
+           id="process_b6f3a2c1-5d4e-4f70-9a18-000000000006"
+           isExecutable="false"
+           isClosed="false"
+           processType="None">
+
+    <laneSet id="laneSet_b6f3a2c1-5d4e-4f70-9a18-000000000006">
+      <lane name="Service-BW Onlineantrag" id="_b6f3a2c1-5d4e-4f70-9a18-000000000009">
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000020</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000021</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000022</flowNodeRef>
+      </lane>
+    </laneSet>
+
+    <startEvent name="Onlineantrag eingegangen" id="_b6f3a2c1-5d4e-4f70-9a18-000000000020">
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000050</outgoing>
+      <messageEventDefinition id="msgEvtDef_b6f3a2c1-5d4e-4f70-9a18-000000000020"/>
+    </startEvent>
+
+    <task name="Antragsdaten übermitteln" id="_b6f3a2c1-5d4e-4f70-9a18-000000000021" isForCompensation="false">
+      <documentation textFormat="text/plain">Service-BW übermittelt die Antragsdaten des Onlineantrags an die zuständige Wohngeldbehörde. Details zu Schnittstelle und Plausibilitätsprüfungen sind fachlich noch zu klären.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000050</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000051</outgoing>
+    </task>
+
+    <endEvent name="Antrag übermittelt" id="_b6f3a2c1-5d4e-4f70-9a18-000000000022">
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000051</incoming>
+    </endEvent>
+
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000020" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000021" id="_b6f3a2c1-5d4e-4f70-9a18-000000000050"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000021" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000022" id="_b6f3a2c1-5d4e-4f70-9a18-000000000051"/>
+  </process>
+
+  <!-- =====================================================
+       PROZESS: Organisation
+       ===================================================== -->
+  <process name="Organisation"
+           id="process_b6f3a2c1-5d4e-4f70-9a18-000000000007"
+           isExecutable="false"
+           isClosed="false"
+           processType="None">
+
+    <laneSet id="laneSet_b6f3a2c1-5d4e-4f70-9a18-000000000007">
+      <lane name="Sachbearbeitung Wohngeld" id="_b6f3a2c1-5d4e-4f70-9a18-00000000000a">
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000030</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000031</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000032</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000033</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000034</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000035</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000036</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000037</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000038</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-000000000039</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-00000000003a</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-00000000003b</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-00000000003c</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-00000000003d</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-00000000003e</flowNodeRef>
+        <flowNodeRef>_b6f3a2c1-5d4e-4f70-9a18-00000000003f</flowNodeRef>
+      </lane>
+    </laneSet>
+
+    <startEvent name="Antrag eingegangen" id="_b6f3a2c1-5d4e-4f70-9a18-000000000030">
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000060</outgoing>
+      <messageEventDefinition id="msgEvtDef_b6f3a2c1-5d4e-4f70-9a18-000000000030"/>
+    </startEvent>
+
+    <exclusiveGateway id="_b6f3a2c1-5d4e-4f70-9a18-000000000031" gatewayDirection="Converging" isMarkerVisible="true">
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000060</incoming>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000065</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000061</outgoing>
+    </exclusiveGateway>
+
+    <task name="Antrag prüfen" id="_b6f3a2c1-5d4e-4f70-9a18-000000000032" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Sachbearbeitung prüft den eingegangenen Antrag auf Vollständigkeit und Zuständigkeit sowie die Nachweise zu Haushaltsmitgliedern, Miete und Gesamteinkommen. Das Prüfergebnis bestimmt, ob Unterlagen nachgefordert werden müssen.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000061</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000062</outgoing>
+    </task>
+
+    <exclusiveGateway name="Unterlagen vollständig?" id="_b6f3a2c1-5d4e-4f70-9a18-000000000033" gatewayDirection="Diverging" isMarkerVisible="true" default="_b6f3a2c1-5d4e-4f70-9a18-000000000066">
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000062</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000063</outgoing>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000066</outgoing>
+    </exclusiveGateway>
+
+    <task name="Nachforderung versenden" id="_b6f3a2c1-5d4e-4f70-9a18-000000000034" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Sachbearbeitung fordert die fehlenden Unterlagen unter Fristsetzung beim Antragsteller nach und versendet die Nachforderung an den Antragsteller.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000063</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000064</outgoing>
+    </task>
+
+    <task name="Nachweise empfangen" id="_b6f3a2c1-5d4e-4f70-9a18-000000000035" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Sachbearbeitung wartet auf die nachgereichten Nachweise des Antragstellers. Gehen die Nachweise nicht innerhalb der mitgeteilten Frist ein, wird der Antrag abgelehnt.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000064</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000065</outgoing>
+    </task>
+
+    <boundaryEvent name="Nachreichungsfrist abgelaufen" id="_b6f3a2c1-5d4e-4f70-9a18-000000000036" cancelActivity="true" attachedToRef="_b6f3a2c1-5d4e-4f70-9a18-000000000035">
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-00000000006c</outgoing>
+      <timerEventDefinition id="timerEvtDef_b6f3a2c1-5d4e-4f70-9a18-000000000036"/>
+    </boundaryEvent>
+
+    <task name="Wohngeldanspruch berechnen" id="_b6f3a2c1-5d4e-4f70-9a18-000000000037" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Sachbearbeitung prüft die Anspruchsvoraussetzungen nach dem Wohngeldgesetz und berechnet das Wohngeld nach Haushaltsgröße, Gesamteinkommen und Miete. Ein Datenabgleich der Haushaltsmitglieder ist zulässig. Ergebnis ist die Wohngeldberechnung im Fachverfahren der Wohngeldbehörde.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000066</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000067</outgoing>
+    </task>
+
+    <exclusiveGateway name="Wohngeldanspruch besteht?" id="_b6f3a2c1-5d4e-4f70-9a18-000000000038" gatewayDirection="Diverging" isMarkerVisible="true" default="_b6f3a2c1-5d4e-4f70-9a18-000000000068">
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000067</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000068</outgoing>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-00000000006b</outgoing>
+    </exclusiveGateway>
+
+    <task name="Bewilligungsbescheid erstellen" id="_b6f3a2c1-5d4e-4f70-9a18-000000000039" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Sachbearbeitung erstellt auf Grundlage der Wohngeldberechnung den Bewilligungsbescheid. Die Bewilligung gilt in der Regel für 12 Monate ab dem 1. des Antragsmonats.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000068</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-000000000069</outgoing>
+    </task>
+
+    <task name="Bewilligungsbescheid versenden" id="_b6f3a2c1-5d4e-4f70-9a18-00000000003a" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Sachbearbeitung versendet den Bewilligungsbescheid schriftlich an den Antragsteller.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-000000000069</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-00000000006a</outgoing>
+    </task>
+
+    <endEvent name="Bewilligungsbescheid versendet" id="_b6f3a2c1-5d4e-4f70-9a18-00000000003b">
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-00000000006a</incoming>
+    </endEvent>
+
+    <exclusiveGateway id="_b6f3a2c1-5d4e-4f70-9a18-00000000003c" gatewayDirection="Converging" isMarkerVisible="true">
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-00000000006b</incoming>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-00000000006c</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-00000000006d</outgoing>
+    </exclusiveGateway>
+
+    <task name="Ablehnungsbescheid erstellen" id="_b6f3a2c1-5d4e-4f70-9a18-00000000003d" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Sachbearbeitung erstellt den Ablehnungsbescheid, weil kein Wohngeldanspruch besteht oder die Nachweise nicht innerhalb der Frist nachgereicht wurden.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-00000000006d</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-00000000006e</outgoing>
+    </task>
+
+    <task name="Ablehnungsbescheid versenden" id="_b6f3a2c1-5d4e-4f70-9a18-00000000003e" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Sachbearbeitung versendet den Ablehnungsbescheid schriftlich an den Antragsteller.</documentation>
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-00000000006e</incoming>
+      <outgoing>_b6f3a2c1-5d4e-4f70-9a18-00000000006f</outgoing>
+    </task>
+
+    <endEvent name="Ablehnungsbescheid versendet" id="_b6f3a2c1-5d4e-4f70-9a18-00000000003f">
+      <incoming>_b6f3a2c1-5d4e-4f70-9a18-00000000006f</incoming>
+    </endEvent>
+
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000030" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000031" id="_b6f3a2c1-5d4e-4f70-9a18-000000000060"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000031" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000032" id="_b6f3a2c1-5d4e-4f70-9a18-000000000061"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000032" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000033" id="_b6f3a2c1-5d4e-4f70-9a18-000000000062"/>
+    <sequenceFlow name="nein" sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000033" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000034" id="_b6f3a2c1-5d4e-4f70-9a18-000000000063"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000034" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000035" id="_b6f3a2c1-5d4e-4f70-9a18-000000000064"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000035" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000031" id="_b6f3a2c1-5d4e-4f70-9a18-000000000065"/>
+    <sequenceFlow name="ja" sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000033" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000037" id="_b6f3a2c1-5d4e-4f70-9a18-000000000066"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000037" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000038" id="_b6f3a2c1-5d4e-4f70-9a18-000000000067"/>
+    <sequenceFlow name="ja" sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000038" targetRef="_b6f3a2c1-5d4e-4f70-9a18-000000000039" id="_b6f3a2c1-5d4e-4f70-9a18-000000000068"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000039" targetRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003a" id="_b6f3a2c1-5d4e-4f70-9a18-000000000069"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003a" targetRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003b" id="_b6f3a2c1-5d4e-4f70-9a18-00000000006a"/>
+    <sequenceFlow name="nein" sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000038" targetRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003c" id="_b6f3a2c1-5d4e-4f70-9a18-00000000006b"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-000000000036" targetRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003c" id="_b6f3a2c1-5d4e-4f70-9a18-00000000006c"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003c" targetRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003d" id="_b6f3a2c1-5d4e-4f70-9a18-00000000006d"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003d" targetRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003e" id="_b6f3a2c1-5d4e-4f70-9a18-00000000006e"/>
+    <sequenceFlow sourceRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003e" targetRef="_b6f3a2c1-5d4e-4f70-9a18-00000000003f" id="_b6f3a2c1-5d4e-4f70-9a18-00000000006f"/>
+  </process>
+
+  <!-- =====================================================
+       BPMN-DI
+       Pools: Kunde y=0, IT y=390, Organisation y=780 (Hoehe je 380)
+       Pool verbreitert auf 2830px, da der Organisations-Pool 15 Elemente in einer Reihe enthaelt
+       ===================================================== -->
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane bpmnElement="Collaboration_b6f3a2c1-5d4e-4f70-9a18-000000000001">
+
+      <!-- ===== POOL: Kunde ===== -->
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000002" isHorizontal="true">
+        <omgdc:Bounds x="10" y="0" width="2830" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000008" isHorizontal="true">
+        <omgdc:Bounds x="40" y="0" width="2800" height="380"/>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000010">
+        <omgdc:Bounds x="100" y="172" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="70" y="212" width="96" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000011">
+        <omgdc:Bounds x="201" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000012">
+        <omgdc:Bounds x="417" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000013" isMarkerVisible="true">
+        <omgdc:Bounds x="633" y="162" width="56" height="56"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000014">
+        <omgdc:Bounds x="754" y="162" width="56" height="56"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="722" y="222" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000015">
+        <omgdc:Bounds x="875" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000016">
+        <omgdc:Bounds x="1091" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000017">
+        <omgdc:Bounds x="1307" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000018">
+        <omgdc:Bounds x="1523" y="172" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1511" y="212" width="60" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000040">
+        <omgdi:waypoint x="136" y="190"/>
+        <omgdi:waypoint x="201" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000041">
+        <omgdi:waypoint x="352" y="190"/>
+        <omgdi:waypoint x="417" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000042">
+        <omgdi:waypoint x="568" y="190"/>
+        <omgdi:waypoint x="633" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000043">
+        <omgdi:waypoint x="689" y="190"/>
+        <omgdi:waypoint x="754" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000044">
+        <omgdi:waypoint x="810" y="190"/>
+        <omgdi:waypoint x="875" y="190"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="800" y="126" width="150" height="20"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000045">
+        <omgdi:waypoint x="782" y="162"/>
+        <omgdi:waypoint x="782" y="90"/>
+        <omgdi:waypoint x="1382" y="90"/>
+        <omgdi:waypoint x="1382" y="152"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1020" y="66" width="130" height="20"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000046">
+        <omgdi:waypoint x="1026" y="190"/>
+        <omgdi:waypoint x="1091" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000047">
+        <omgdi:waypoint x="1130" y="228"/>
+        <omgdi:waypoint x="1130" y="290"/>
+        <omgdi:waypoint x="661" y="290"/>
+        <omgdi:waypoint x="661" y="218"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000048">
+        <omgdi:waypoint x="1458" y="190"/>
+        <omgdi:waypoint x="1523" y="190"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- ===== POOL: IT ===== -->
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000003" isHorizontal="true">
+        <omgdc:Bounds x="10" y="390" width="2830" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000009" isHorizontal="true">
+        <omgdc:Bounds x="40" y="390" width="2800" height="380"/>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000020">
+        <omgdc:Bounds x="475" y="562" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="445" y="602" width="96" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000021">
+        <omgdc:Bounds x="576" y="542" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000022">
+        <omgdc:Bounds x="792" y="562" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="780" y="602" width="60" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000050">
+        <omgdi:waypoint x="511" y="580"/>
+        <omgdi:waypoint x="576" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000051">
+        <omgdi:waypoint x="727" y="580"/>
+        <omgdi:waypoint x="792" y="580"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- ===== POOL: Organisation ===== -->
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000004" isHorizontal="true">
+        <omgdc:Bounds x="10" y="780" width="2830" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000000a" isHorizontal="true">
+        <omgdc:Bounds x="40" y="780" width="2800" height="380"/>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000030">
+        <omgdc:Bounds x="100" y="952" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="88" y="992" width="60" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000031" isMarkerVisible="true">
+        <omgdc:Bounds x="255" y="942" width="56" height="56"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000032">
+        <omgdc:Bounds x="430" y="932" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000033" isMarkerVisible="true">
+        <omgdc:Bounds x="700" y="942" width="56" height="56"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="678" y="1002" width="100" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000034">
+        <omgdc:Bounds x="875" y="932" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000035">
+        <omgdc:Bounds x="1091" y="932" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000036">
+        <omgdc:Bounds x="1200" y="990" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1240" y="1020" width="90" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000037">
+        <omgdc:Bounds x="1307" y="932" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000038" isMarkerVisible="true">
+        <omgdc:Bounds x="1523" y="942" width="56" height="56"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1501" y="892" width="100" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000039">
+        <omgdc:Bounds x="1644" y="932" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000003a">
+        <omgdc:Bounds x="1860" y="932" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000003b">
+        <omgdc:Bounds x="2076" y="952" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="2046" y="992" width="96" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000003c" isMarkerVisible="true">
+        <omgdc:Bounds x="2177" y="942" width="56" height="56"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000003d">
+        <omgdc:Bounds x="2298" y="932" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000003e">
+        <omgdc:Bounds x="2514" y="932" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000003f">
+        <omgdc:Bounds x="2730" y="952" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="2700" y="992" width="96" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000060">
+        <omgdi:waypoint x="136" y="970"/>
+        <omgdi:waypoint x="255" y="970"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000061">
+        <omgdi:waypoint x="311" y="970"/>
+        <omgdi:waypoint x="430" y="970"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000062">
+        <omgdi:waypoint x="581" y="970"/>
+        <omgdi:waypoint x="700" y="970"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000063">
+        <omgdi:waypoint x="756" y="970"/>
+        <omgdi:waypoint x="875" y="970"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="800" y="948" width="30" height="20"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000064">
+        <omgdi:waypoint x="1026" y="970"/>
+        <omgdi:waypoint x="1091" y="970"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000065">
+        <omgdi:waypoint x="1130" y="1008"/>
+        <omgdi:waypoint x="1130" y="1080"/>
+        <omgdi:waypoint x="283" y="1080"/>
+        <omgdi:waypoint x="283" y="998"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000066">
+        <omgdi:waypoint x="728" y="942"/>
+        <omgdi:waypoint x="728" y="870"/>
+        <omgdi:waypoint x="1382" y="870"/>
+        <omgdi:waypoint x="1382" y="932"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="760" y="848" width="30" height="20"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000067">
+        <omgdi:waypoint x="1458" y="970"/>
+        <omgdi:waypoint x="1523" y="970"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000068">
+        <omgdi:waypoint x="1579" y="970"/>
+        <omgdi:waypoint x="1644" y="970"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1600" y="948" width="30" height="20"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000069">
+        <omgdi:waypoint x="1795" y="970"/>
+        <omgdi:waypoint x="1860" y="970"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000006a">
+        <omgdi:waypoint x="2011" y="970"/>
+        <omgdi:waypoint x="2076" y="970"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000006b">
+        <omgdi:waypoint x="1551" y="998"/>
+        <omgdi:waypoint x="1551" y="1060"/>
+        <omgdi:waypoint x="2145" y="1060"/>
+        <omgdi:waypoint x="2145" y="970"/>
+        <omgdi:waypoint x="2177" y="970"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="1570" y="1038" width="30" height="20"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000006c">
+        <omgdi:waypoint x="1218" y="1026"/>
+        <omgdi:waypoint x="1218" y="1120"/>
+        <omgdi:waypoint x="2205" y="1120"/>
+        <omgdi:waypoint x="2205" y="998"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000006d">
+        <omgdi:waypoint x="2233" y="970"/>
+        <omgdi:waypoint x="2298" y="970"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000006e">
+        <omgdi:waypoint x="2449" y="970"/>
+        <omgdi:waypoint x="2514" y="970"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-00000000006f">
+        <omgdi:waypoint x="2665" y="970"/>
+        <omgdi:waypoint x="2730" y="970"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- ===== MESSAGE FLOWS ===== -->
+      <!-- MF01 Kunde: Antrag einreichen -> IT: Onlineantrag eingegangen -->
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000070">
+        <omgdi:waypoint x="493" y="228"/>
+        <omgdi:waypoint x="493" y="562"/>
+      </bpmndi:BPMNEdge>
+      <!-- MF02 IT: Antragsdaten uebermitteln -> Organisation: Antrag eingegangen -->
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000071">
+        <omgdi:waypoint x="651" y="618"/>
+        <omgdi:waypoint x="651" y="700"/>
+        <omgdi:waypoint x="118" y="700"/>
+        <omgdi:waypoint x="118" y="952"/>
+      </bpmndi:BPMNEdge>
+      <!-- MF03 Organisation: Nachforderung versenden -> Kunde: Nachforderung empfangen -->
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000072">
+        <omgdi:waypoint x="950" y="932"/>
+        <omgdi:waypoint x="950" y="228"/>
+      </bpmndi:BPMNEdge>
+      <!-- MF04 Kunde: Nachweise nachreichen -> Organisation: Nachweise empfangen -->
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000073">
+        <omgdi:waypoint x="1200" y="228"/>
+        <omgdi:waypoint x="1200" y="932"/>
+      </bpmndi:BPMNEdge>
+      <!-- MF05 Organisation: Bewilligungsbescheid versenden -> Kunde: Bescheid empfangen -->
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000074">
+        <omgdi:waypoint x="1935" y="932"/>
+        <omgdi:waypoint x="1935" y="850"/>
+        <omgdi:waypoint x="1335" y="850"/>
+        <omgdi:waypoint x="1335" y="228"/>
+      </bpmndi:BPMNEdge>
+      <!-- MF06 Organisation: Ablehnungsbescheid versenden -> Kunde: Bescheid empfangen -->
+      <bpmndi:BPMNEdge bpmnElement="_b6f3a2c1-5d4e-4f70-9a18-000000000075">
+        <omgdi:waypoint x="2589" y="932"/>
+        <omgdi:waypoint x="2589" y="810"/>
+        <omgdi:waypoint x="1430" y="810"/>
+        <omgdi:waypoint x="1430" y="228"/>
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+
+</definitions>
