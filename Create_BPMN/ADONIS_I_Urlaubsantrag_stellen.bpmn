@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:adonis="http://www.boc-group.com"
+             xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             id="definition__5e2b0000-0000-4000-8000-000000000000"
+             typeLanguage="http://www.w3.org/2001/XMLSchema"
+             xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL http://www.omg.org/spec/BPMN/2.0/20100501/BPMN20.xsd"
+             targetNamespace="http://www.boc-group.com">
+
+  <collaboration id="Collaboration_5e2b0000-0000-4000-8000-000000000000"
+                 name="Urlaubsantrag stellen"
+                 isClosed="false">
+    <participant processRef="process_5e0b0000-0000-4000-8000-000000000000" name="UiPath-Bot Urlaubsantrag stellen" id="_5e0a0000-0000-4000-8000-000000000000"/>
+    <participant processRef="process_5e0b0000-0000-4000-8000-000000000001" name="Excel-Datei Urlaubsanträge" id="_5e0a0000-0000-4000-8000-000000000001"/>
+
+    <messageFlow id="_5e0f0000-0000-4000-8000-000000000001" name="Leseauftrag Blatt Anträge (Excel-Dateizugriff)" sourceRef="_5e0d0000-0000-4000-8000-000000000002" targetRef="_5e0d0000-0000-4000-8000-000000000003"/>
+    <messageFlow id="_5e0f0000-0000-4000-8000-000000000002" name="Antragstabelle (DataTable)" sourceRef="_5e0d0000-0000-4000-8000-000000000006" targetRef="_5e0d0000-0000-4000-8000-000000000007"/>
+    <messageFlow id="_5e0f0000-0000-4000-8000-000000000003" name="Statusschreibauftrag (Zelle, Statustext)" sourceRef="_5e0d0000-0000-4000-8000-000000000016" targetRef="_5e0d0000-0000-4000-8000-000000000017"/>
+  </collaboration>
+
+  <!-- ===== PROZESS: UiPath-Bot Urlaubsantrag stellen ===== -->
+  <process name="UiPath-Bot Urlaubsantrag stellen" id="process_5e0b0000-0000-4000-8000-000000000000" isExecutable="false" isClosed="false" processType="None">
+    <laneSet id="laneSet_5e0b0000-0000-4000-8000-000000000000">
+      <lane name="UiPath-Bot Urlaubsantrag stellen" id="_5e0c0000-0000-4000-8000-000000000000">
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000000</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000001</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000002</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000007</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000008</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000009</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000010</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000011</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000012</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000013</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000014</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000015</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000016</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000022</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000023</flowNodeRef>
+      </lane>
+    </laneSet>
+
+    <startEvent name="Bot gestartet" id="_5e0d0000-0000-4000-8000-000000000000">
+      <outgoing>_5e0e0000-0000-4000-8000-000000000000</outgoing>
+    </startEvent>
+
+    <scriptTask name="Excel-Dateipfad setzen" id="_5e0d0000-0000-4000-8000-000000000001" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Workflow Main.
+Input: Konfigurierter Pfad der Excel-Datei (C:\Users\u103072\Documents\UiPath\Urlaubsantrag stellen\Urlaubsanträge.xlsx).
+Verarbeitungslogik: Der Dateipfad wird in der Variable strDateipfad (String) abgelegt. Er wird später an 01_ExcelLesen und 04_StatusSchreiben übergeben.
+Output: Variable strDateipfad.
+Persistierung: Keine (Variable zur Laufzeit).</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000000</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000001</outgoing>
+    </scriptTask>
+
+    <sendTask name="Leseauftrag senden" id="_5e0d0000-0000-4000-8000-000000000002" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Main ruft den Workflow 01_ExcelLesen auf.
+Input: Variable strDateipfad (wird als Eingabe-Argument in_Dateipfad übergeben).
+Verarbeitungslogik: Der Bot beauftragt den Zugriff auf das Blatt "Anträge" der Excel-Datei.
+Output: Leseauftrag an die Excel-Datei.
+Persistierung: Keine.
+Schnittstelle / Protokoll: UiPath-Excel-Aktivitäten (lokaler Dateizugriff).</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000001</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000002</outgoing>
+    </sendTask>
+
+    <receiveTask name="Antragstabelle empfangen" id="_5e0d0000-0000-4000-8000-000000000007" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Workflow 01_ExcelLesen (Ausgabe-Argument out_dtAntrag).
+Input: Gelesene Tabelle des Blatts "Anträge" als DataTable.
+Verarbeitungslogik: Die Tabelle wird in Main in der Variable dtAntrag (DataTable) gespeichert.
+Output: Variable dtAntrag mit allen Antragszeilen.
+Persistierung: Keine (Variable zur Laufzeit).
+Schnittstelle / Protokoll: UiPath-Excel-Aktivitäten (lokaler Dateizugriff).</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000002</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000007</outgoing>
+    </receiveTask>
+
+    <serviceTask name="Zeilenanzahl protokollieren" id="_5e0d0000-0000-4000-8000-000000000008" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Workflow 01_ExcelLesen (Log Message).
+Input: Gelesene Tabelle out_dtAntrag.
+Verarbeitungslogik: Die Anzahl der gelesenen Zeilen wird per Log Message ausgegeben (im Testlauf erwartet: 5).
+Output: Logeintrag mit der Zeilenanzahl.
+Persistierung: UiPath-Robot-Log.</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000007</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000008</outgoing>
+    </serviceTask>
+
+    <scriptTask name="Antragszeile entnehmen" id="_5e0d0000-0000-4000-8000-000000000009" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Workflow Main (For Each Row in Data Table).
+Input: Variable dtAntrag.
+Verarbeitungslogik: Die Schleife durchläuft jede Zeile von dtAntrag; die aktuelle Zeile steht in CurrentRow (DataRow). Das Modell zeigt den Happy Path einer Zeile, bei der der Antrag gestellt werden soll (boolStart = True). Die folgenden Schritte werden für jede Zeile der Tabelle wiederholt.
+Output: CurrentRow.
+Persistierung: Keine.</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000008</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000009</outgoing>
+    </scriptTask>
+
+    <scriptTask name="Antragsdaten der Zeile auslesen" id="_5e0d0000-0000-4000-8000-000000000010" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Workflow 02_Prüfen (Eingabe-Argument in_Row).
+Input: CurrentRow mit den Spalten Start, Ende, Vertretung1, Anwesend1, Vertretung2, Anwesend2 und Status.
+Verarbeitungslogik: Die internen Variablen werden gefüllt: dtdateStart = CDate(in_Row("Start")), dtdateEnde = CDate(in_Row("Ende")), strStatus = in_Row("Status").ToString, strAnwesend1 = in_Row("Anwesend1").ToString, strAnwesend2 = in_Row("Anwesend2").ToString.
+Output: Variablen dtdateStart, dtdateEnde, strStatus, strAnwesend1, strAnwesend2.
+Persistierung: Keine.</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000009</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000010</outgoing>
+    </scriptTask>
+
+    <businessRuleTask name="Antragsbedingungen prüfen" id="_5e0d0000-0000-4000-8000-000000000011" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Workflow 02_Prüfen (Ausgabe-Argument out_boolStart).
+Input: strStatus, dtdateStart, dtdateEnde, strAnwesend1, strAnwesend2.
+Verarbeitungslogik: out_boolStart = String.IsNullOrWhiteSpace(strStatus) AndAlso dtdateEnde &gt;= dtdateStart AndAlso dtdateStart &gt;= Today AndAlso (strAnwesend1 = "Ja" OrElse strAnwesend2 = "Ja"). Der Antrag wird nur gestartet, wenn der Status leer ist, das Ende nicht vor dem Start liegt, der Start heute oder in der Zukunft liegt und mindestens eine Vertretung anwesend ist. Der Vergleich auf "Ja" ist exakt.
+Output: boolStart (True = Antrag soll gestellt werden).
+Persistierung: Keine.</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000010</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000011</outgoing>
+    </businessRuleTask>
+
+    <businessRuleTask name="Vertretung wählen" id="_5e0d0000-0000-4000-8000-000000000012" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Workflow 02_Prüfen (Ausgabe-Argument out_strVertretungWahl).
+Input: strAnwesend1, Spalten Vertretung1 und Vertretung2 der aktuellen Zeile.
+Verarbeitungslogik: out_strVertretungWahl = If(strAnwesend1 = "Ja", in_Row("Vertretung1").ToString, in_Row("Vertretung2").ToString). Ist die erste Vertretung anwesend, hat sie Vorrang; sonst wird die zweite gewählt. Die Wahl wird unabhängig von boolStart berechnet.
+Output: strVertretungWahl (wird später an Fiori übergeben).
+Persistierung: Keine.</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000011</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000012</outgoing>
+    </businessRuleTask>
+
+    <serviceTask name="Prüfergebnis protokollieren" id="_5e0d0000-0000-4000-8000-000000000013" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Workflow Main (Log Message).
+Input: boolStart und strVertretungWahl aus 02_Prüfen.
+Verarbeitungslogik: Das Ergebnis der Prüfung wird per Log Message ausgegeben.
+Output: Logeintrag mit dem Prüfergebnis.
+Persistierung: UiPath-Robot-Log.</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000012</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000013</outgoing>
+    </serviceTask>
+
+    <scriptTask name="Statustext erzeugen" id="_5e0d0000-0000-4000-8000-000000000014" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Workflow Main (Then-Zweig des If mit der Bedingung boolStart).
+Input: boolStart = True.
+Verarbeitungslogik: Nur bei boolStart = True wird der Statustext in_strStatus = "beantragt am " &amp; Now.ToString("dd.MM.yyyy HH:mm") erzeugt. Bei boolStart = False bleibt die Zeile unverändert. Der Text ist aktuell ein Testwert und belegt keinen tatsächlich in Fiori gestellten Antrag; die Fiori-Einreichung (03_FioriAntrag) ist noch nicht implementiert.
+Output: Statustext.
+Persistierung: Keine.</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000013</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000014</outgoing>
+    </scriptTask>
+
+    <scriptTask name="Excel-Zielzelle ermitteln" id="_5e0d0000-0000-4000-8000-000000000015" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Workflow 04_StatusSchreiben (Eingabe-Argument in_RowIndex).
+Input: intIndex (nullbasierter Zeilenzähler der Schleife) als in_RowIndex.
+Verarbeitungslogik: Die Zielzelle wird als "G" &amp; (in_RowIndex + 2).ToString gebildet. Spalte G ist "Status"; die Zeile ist Index + 2, da Excel-Zeile 1 die Kopfzeile ist (Index 0 = Excel-Zeile 2).
+Output: Zelladresse der Status-Zelle.
+Persistierung: Keine.</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000014</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000015</outgoing>
+    </scriptTask>
+
+    <sendTask name="Statusschreibauftrag senden" id="_5e0d0000-0000-4000-8000-000000000016" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Main ruft den Workflow 04_StatusSchreiben auf.
+Input: in_Dateipfad = strDateipfad, in_RowIndex = intIndex, in_strStatus = Statustext.
+Verarbeitungslogik: Der Bot beauftragt das Schreiben des Statustextes in die Status-Zelle der aktuellen Zeile.
+Output: Statusschreibauftrag an die Excel-Datei.
+Persistierung: Keine.
+Schnittstelle / Protokoll: UiPath-Excel-Aktivitäten (lokaler Dateizugriff).</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000015</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000016</outgoing>
+    </sendTask>
+
+    <scriptTask name="Zeilenzähler erhöhen" id="_5e0d0000-0000-4000-8000-000000000022" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Workflow Main (Assign innerhalb der Schleife).
+Input: intIndex.
+Verarbeitungslogik: intIndex = intIndex + 1. Die Zuweisung steht nach dem If und außerhalb des Then-Zweigs, damit der Index auch bei übersprungenen Zeilen hochgezählt wird und der Status nicht in eine falsche Zeile geschrieben wird.
+Output: Erhöhter intIndex für die nächste Zeile.
+Persistierung: Keine.</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000016</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000022</outgoing>
+    </scriptTask>
+
+    <endEvent name="Urlaubsanträge verarbeitet" id="_5e0d0000-0000-4000-8000-000000000023">
+      <incoming>_5e0e0000-0000-4000-8000-000000000022</incoming>
+    </endEvent>
+
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000000" targetRef="_5e0d0000-0000-4000-8000-000000000001" id="_5e0e0000-0000-4000-8000-000000000000"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000001" targetRef="_5e0d0000-0000-4000-8000-000000000002" id="_5e0e0000-0000-4000-8000-000000000001"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000002" targetRef="_5e0d0000-0000-4000-8000-000000000007" id="_5e0e0000-0000-4000-8000-000000000002"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000007" targetRef="_5e0d0000-0000-4000-8000-000000000008" id="_5e0e0000-0000-4000-8000-000000000007"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000008" targetRef="_5e0d0000-0000-4000-8000-000000000009" id="_5e0e0000-0000-4000-8000-000000000008"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000009" targetRef="_5e0d0000-0000-4000-8000-000000000010" id="_5e0e0000-0000-4000-8000-000000000009"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000010" targetRef="_5e0d0000-0000-4000-8000-000000000011" id="_5e0e0000-0000-4000-8000-000000000010"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000011" targetRef="_5e0d0000-0000-4000-8000-000000000012" id="_5e0e0000-0000-4000-8000-000000000011"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000012" targetRef="_5e0d0000-0000-4000-8000-000000000013" id="_5e0e0000-0000-4000-8000-000000000012"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000013" targetRef="_5e0d0000-0000-4000-8000-000000000014" id="_5e0e0000-0000-4000-8000-000000000013"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000014" targetRef="_5e0d0000-0000-4000-8000-000000000015" id="_5e0e0000-0000-4000-8000-000000000014"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000015" targetRef="_5e0d0000-0000-4000-8000-000000000016" id="_5e0e0000-0000-4000-8000-000000000015"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000016" targetRef="_5e0d0000-0000-4000-8000-000000000022" id="_5e0e0000-0000-4000-8000-000000000016"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000022" targetRef="_5e0d0000-0000-4000-8000-000000000023" id="_5e0e0000-0000-4000-8000-000000000022"/>
+  </process>
+
+  <!-- ===== PROZESS: Excel-Datei Urlaubsanträge ===== -->
+  <process name="Excel-Datei Urlaubsanträge" id="process_5e0b0000-0000-4000-8000-000000000001" isExecutable="false" isClosed="false" processType="None">
+    <laneSet id="laneSet_5e0b0000-0000-4000-8000-000000000001">
+      <lane name="Excel-Datei Urlaubsanträge" id="_5e0c0000-0000-4000-8000-000000000001">
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000003</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000004</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000005</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000006</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000017</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000018</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000019</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000020</flowNodeRef>
+        <flowNodeRef>_5e0d0000-0000-4000-8000-000000000021</flowNodeRef>
+      </lane>
+    </laneSet>
+
+    <startEvent name="Leseauftrag empfangen" id="_5e0d0000-0000-4000-8000-000000000003">
+      <outgoing>_5e0e0000-0000-4000-8000-000000000003</outgoing>
+      <messageEventDefinition id="msgEvtDef_5e0d0000-0000-4000-8000-000000000003"/>
+    </startEvent>
+
+    <serviceTask name="Excel-Datei öffnen" id="_5e0d0000-0000-4000-8000-000000000004" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: Excel-Datei Urlaubsanträge.xlsx, Aktivität Use Excel File in 01_ExcelLesen.
+Input: Eingabe-Argument in_Dateipfad (Pfad der Excel-Datei).
+Verarbeitungslogik: Die Datei wird geöffnet; "Erstellen" = Aus, "Änderungen speichern" = Aus, da nur gelesen wird.
+Output: Geöffnete Arbeitsmappe.
+Persistierung: Keine.</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000003</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000004</outgoing>
+    </serviceTask>
+
+    <serviceTask name="Blatt Anträge lesen" id="_5e0d0000-0000-4000-8000-000000000005" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: Excel-Datei Urlaubsanträge.xlsx, Aktivität Read Range in 01_ExcelLesen.
+Input: Blatt "Anträge" (Excel.Sheet("Anträge")); die erste Zeile ist die Kopfzeile.
+Verarbeitungslogik: Der Bereich wird mit Header gelesen. Spalten: Start, Ende, Vertretung1, Anwesend1, Vertretung2, Anwesend2, Status (leer = noch nicht bearbeitet, gefüllt = bereits beantragt).
+Output: Tabelle der Anträge als DataTable.
+Persistierung: Keine (nur lesender Zugriff).</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000004</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000005</outgoing>
+    </serviceTask>
+
+    <sendTask name="Antragstabelle senden" id="_5e0d0000-0000-4000-8000-000000000006" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: Excel-Datei Urlaubsanträge.xlsx, Workflow 01_ExcelLesen (Ausgabe-Argument out_dtAntrag).
+Input: Gelesene Tabelle des Blatts "Anträge".
+Verarbeitungslogik: Die Tabelle wird als Ausgabe-Argument an den aufrufenden Workflow Main zurückgegeben.
+Output: DataTable out_dtAntrag.
+Persistierung: Keine.
+Schnittstelle / Protokoll: UiPath-Excel-Aktivitäten (lokaler Dateizugriff).</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000005</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000006</outgoing>
+    </sendTask>
+
+    <receiveTask name="Statusschreibauftrag empfangen" id="_5e0d0000-0000-4000-8000-000000000017" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: Excel-Datei Urlaubsanträge.xlsx, Workflow 04_StatusSchreiben.
+Input: in_Dateipfad, in_RowIndex (nullbasiert) und in_strStatus (z. B. "beantragt am 15.12.2026 16:51").
+Verarbeitungslogik: Der Auftrag zum Schreiben des Status wird entgegengenommen.
+Output: Statusschreibauftrag.
+Persistierung: Keine.
+Schnittstelle / Protokoll: UiPath-Excel-Aktivitäten (lokaler Dateizugriff).</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000006</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000017</outgoing>
+    </receiveTask>
+
+    <serviceTask name="Excel-Datei zum Schreiben öffnen" id="_5e0d0000-0000-4000-8000-000000000018" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: Excel-Datei Urlaubsanträge.xlsx, Aktivität Use Excel File in 04_StatusSchreiben.
+Input: in_Dateipfad.
+Verarbeitungslogik: Die Datei wird mit "Änderungen speichern" = An geöffnet, sonst ginge der Statuseintrag verloren. Die Excel-Datei muss vor dem Start des Bots geschlossen sein.
+Output: Geöffnete, schreibbare Arbeitsmappe.
+Persistierung: Keine.</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000017</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000018</outgoing>
+    </serviceTask>
+
+    <serviceTask name="Status in Zelle schreiben" id="_5e0d0000-0000-4000-8000-000000000019" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: Excel-Datei Urlaubsanträge.xlsx, Aktivität Write Cell in 04_StatusSchreiben.
+Input: Zelle Excel.Sheet("Anträge").Cell("G" &amp; (in_RowIndex + 2).ToString) und in_strStatus.
+Verarbeitungslogik: Der Statustext wird in die Spalte "Status" der aktuellen Antragszeile geschrieben.
+Output: Aktualisierte Status-Zelle (im Testlauf G2 mit "beantragt am 15.12.2026 16:51").
+Persistierung: Excel-Arbeitsmappe (Blatt "Anträge", Spalte Status).</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000018</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000019</outgoing>
+    </serviceTask>
+
+    <serviceTask name="Änderungen speichern" id="_5e0d0000-0000-4000-8000-000000000020" isForCompensation="false">
+      <documentation textFormat="text/plain">System / Komponente: Excel-Datei Urlaubsanträge.xlsx, Abschluss von Use Excel File in 04_StatusSchreiben.
+Input: Geänderte Arbeitsmappe.
+Verarbeitungslogik: Beim Verlassen von Use Excel File werden die Änderungen gespeichert und die Datei geschlossen. Alle anderen Zeilen bleiben unverändert.
+Output: Gespeicherte Excel-Datei mit gefülltem Status.
+Persistierung: Datei Urlaubsanträge.xlsx.</documentation>
+      <incoming>_5e0e0000-0000-4000-8000-000000000019</incoming>
+      <outgoing>_5e0e0000-0000-4000-8000-000000000020</outgoing>
+    </serviceTask>
+
+    <endEvent name="Status in Excel gespeichert" id="_5e0d0000-0000-4000-8000-000000000021">
+      <incoming>_5e0e0000-0000-4000-8000-000000000020</incoming>
+    </endEvent>
+
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000003" targetRef="_5e0d0000-0000-4000-8000-000000000004" id="_5e0e0000-0000-4000-8000-000000000003"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000004" targetRef="_5e0d0000-0000-4000-8000-000000000005" id="_5e0e0000-0000-4000-8000-000000000004"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000005" targetRef="_5e0d0000-0000-4000-8000-000000000006" id="_5e0e0000-0000-4000-8000-000000000005"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000006" targetRef="_5e0d0000-0000-4000-8000-000000000017" id="_5e0e0000-0000-4000-8000-000000000006"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000017" targetRef="_5e0d0000-0000-4000-8000-000000000018" id="_5e0e0000-0000-4000-8000-000000000017"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000018" targetRef="_5e0d0000-0000-4000-8000-000000000019" id="_5e0e0000-0000-4000-8000-000000000018"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000019" targetRef="_5e0d0000-0000-4000-8000-000000000020" id="_5e0e0000-0000-4000-8000-000000000019"/>
+    <sequenceFlow sourceRef="_5e0d0000-0000-4000-8000-000000000020" targetRef="_5e0d0000-0000-4000-8000-000000000021" id="_5e0e0000-0000-4000-8000-000000000020"/>
+  </process>
+
+  <!-- =====================================================
+       BPMN-DI: 2 Pools, 23 Spalten, Pool-Breite 5390
+       ===================================================== -->
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane bpmnElement="Collaboration_5e2b0000-0000-4000-8000-000000000000">
+
+      <!-- ===== POOL: UiPath-Bot (y=0) ===== -->
+      <bpmndi:BPMNShape bpmnElement="_5e0a0000-0000-4000-8000-000000000000" isHorizontal="true">
+        <omgdc:Bounds x="10" y="0" width="5390" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0c0000-0000-4000-8000-000000000000" isHorizontal="true">
+        <omgdc:Bounds x="40" y="0" width="5360" height="380"/>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000000">
+        <omgdc:Bounds x="120" y="172" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="108" y="212" width="60" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000001">
+        <omgdc:Bounds x="220" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000002">
+        <omgdc:Bounds x="440" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000007">
+        <omgdc:Bounds x="1540" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000008">
+        <omgdc:Bounds x="1760" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000009">
+        <omgdc:Bounds x="1980" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000010">
+        <omgdc:Bounds x="2200" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000011">
+        <omgdc:Bounds x="2420" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000012">
+        <omgdc:Bounds x="2640" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000013">
+        <omgdc:Bounds x="2860" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000014">
+        <omgdc:Bounds x="3080" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000015">
+        <omgdc:Bounds x="3300" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000016">
+        <omgdc:Bounds x="3520" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000022">
+        <omgdc:Bounds x="4840" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000023">
+        <omgdc:Bounds x="5117" y="172" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="5105" y="212" width="60" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000000">
+        <omgdi:waypoint x="156" y="190"/>
+        <omgdi:waypoint x="220" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000001">
+        <omgdi:waypoint x="371" y="190"/>
+        <omgdi:waypoint x="440" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000002">
+        <omgdi:waypoint x="591" y="190"/>
+        <omgdi:waypoint x="1540" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000007">
+        <omgdi:waypoint x="1691" y="190"/>
+        <omgdi:waypoint x="1760" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000008">
+        <omgdi:waypoint x="1911" y="190"/>
+        <omgdi:waypoint x="1980" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000009">
+        <omgdi:waypoint x="2131" y="190"/>
+        <omgdi:waypoint x="2200" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000010">
+        <omgdi:waypoint x="2351" y="190"/>
+        <omgdi:waypoint x="2420" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000011">
+        <omgdi:waypoint x="2571" y="190"/>
+        <omgdi:waypoint x="2640" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000012">
+        <omgdi:waypoint x="2791" y="190"/>
+        <omgdi:waypoint x="2860" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000013">
+        <omgdi:waypoint x="3011" y="190"/>
+        <omgdi:waypoint x="3080" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000014">
+        <omgdi:waypoint x="3231" y="190"/>
+        <omgdi:waypoint x="3300" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000015">
+        <omgdi:waypoint x="3451" y="190"/>
+        <omgdi:waypoint x="3520" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000016">
+        <omgdi:waypoint x="3671" y="190"/>
+        <omgdi:waypoint x="4840" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000022">
+        <omgdi:waypoint x="4991" y="190"/>
+        <omgdi:waypoint x="5117" y="190"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- ===== POOL: Excel-Datei (y=390) ===== -->
+      <bpmndi:BPMNShape bpmnElement="_5e0a0000-0000-4000-8000-000000000001" isHorizontal="true">
+        <omgdc:Bounds x="10" y="390" width="5390" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0c0000-0000-4000-8000-000000000001" isHorizontal="true">
+        <omgdc:Bounds x="40" y="390" width="5360" height="380"/>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000003">
+        <omgdc:Bounds x="717" y="562" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="705" y="602" width="60" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000004">
+        <omgdc:Bounds x="880" y="542" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000005">
+        <omgdc:Bounds x="1100" y="542" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000006">
+        <omgdc:Bounds x="1320" y="542" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000017">
+        <omgdc:Bounds x="3740" y="542" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000018">
+        <omgdc:Bounds x="3960" y="542" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000019">
+        <omgdc:Bounds x="4180" y="542" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000020">
+        <omgdc:Bounds x="4400" y="542" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_5e0d0000-0000-4000-8000-000000000021">
+        <omgdc:Bounds x="4677" y="562" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="4665" y="602" width="60" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000003">
+        <omgdi:waypoint x="753" y="580"/>
+        <omgdi:waypoint x="880" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000004">
+        <omgdi:waypoint x="1031" y="580"/>
+        <omgdi:waypoint x="1100" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000005">
+        <omgdi:waypoint x="1251" y="580"/>
+        <omgdi:waypoint x="1320" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000006">
+        <omgdi:waypoint x="1471" y="580"/>
+        <omgdi:waypoint x="3740" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000017">
+        <omgdi:waypoint x="3891" y="580"/>
+        <omgdi:waypoint x="3960" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000018">
+        <omgdi:waypoint x="4111" y="580"/>
+        <omgdi:waypoint x="4180" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000019">
+        <omgdi:waypoint x="4331" y="580"/>
+        <omgdi:waypoint x="4400" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_5e0e0000-0000-4000-8000-000000000020">
+        <omgdi:waypoint x="4551" y="580"/>
+        <omgdi:waypoint x="4677" y="580"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- ===== MESSAGE FLOWS ===== -->
+      <!-- Bot -> Excel: Leseauftrag -->
+      <bpmndi:BPMNEdge bpmnElement="_5e0f0000-0000-4000-8000-000000000001">
+        <omgdi:waypoint x="515" y="228"/>
+        <omgdi:waypoint x="515" y="385"/>
+        <omgdi:waypoint x="735" y="385"/>
+        <omgdi:waypoint x="735" y="562"/>
+      </bpmndi:BPMNEdge>
+      <!-- Excel -> Bot: Antragstabelle -->
+      <bpmndi:BPMNEdge bpmnElement="_5e0f0000-0000-4000-8000-000000000002">
+        <omgdi:waypoint x="1395" y="542"/>
+        <omgdi:waypoint x="1395" y="385"/>
+        <omgdi:waypoint x="1615" y="385"/>
+        <omgdi:waypoint x="1615" y="228"/>
+      </bpmndi:BPMNEdge>
+      <!-- Bot -> Excel: Statusschreibauftrag -->
+      <bpmndi:BPMNEdge bpmnElement="_5e0f0000-0000-4000-8000-000000000003">
+        <omgdi:waypoint x="3595" y="228"/>
+        <omgdi:waypoint x="3595" y="385"/>
+        <omgdi:waypoint x="3815" y="385"/>
+        <omgdi:waypoint x="3815" y="542"/>
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+
+</definitions>
