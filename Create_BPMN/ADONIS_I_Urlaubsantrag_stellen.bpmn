@@ -50,7 +50,7 @@
 
     <scriptTask name="Excel-Dateipfad setzen" id="_5e0d0000-0000-4000-8000-000000000001" isForCompensation="false">
       <documentation textFormat="text/plain">System / Komponente: UiPath-Bot, Workflow Main.
-Input: Konfigurierter Pfad der Excel-Datei (C:\Users\u103072\Documents\UiPath\Urlaubsantrag stellen\Urlaubsanträge.xlsx).
+Input: Konfigurierter Pfad der Excel-Datei (lokaler Projektordner des Bots, Datei Urlaubsanträge.xlsx).
 Verarbeitungslogik: Der Dateipfad wird in der Variable strDateipfad (String) abgelegt. Er wird später an 01_ExcelLesen und 04_StatusSchreiben übergeben.
 Output: Variable strDateipfad.
 Persistierung: Keine (Variable zur Laufzeit).</documentation>
