@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Vorlage für KO-Modelle (Pools Kunde und Organisation), importierbar in ADONIS.
+  Abgeleitet aus templates/BPMN_ADONIS_Template.xml von ADONIS-AI-Forge.
+
+  Alle Platzhalter in eckigen Klammern ersetzen. Gleicher Platzhalter = gleiche UUID.
+  Weitere Tasks, Lanes und Zwischenereignisse nach references/modellierung.md ergänzen,
+  dabei Koordinaten und Poolbreite anpassen. Diesen Kommentar im Modell entfernen.
+-->
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:adonis="http://www.boc-group.com"
+             xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             id="definition__[DEFINITION_UUID]"
+             typeLanguage="http://www.w3.org/2001/XMLSchema"
+             xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL http://www.omg.org/spec/BPMN/2.0/20100501/BPMN20.xsd"
+             targetNamespace="http://www.boc-group.com">
+
+  <collaboration id="Collaboration_[COLLAB_UUID]" name="[PROZESSNAME]" isClosed="false">
+    <participant processRef="process_[K_PROZESS_UUID]" name="Kunde" id="_[K_POOL_UUID]"/>
+    <participant processRef="process_[O_PROZESS_UUID]" name="Organisation" id="_[O_POOL_UUID]"/>
+
+    <!-- Kunde → Organisation -->
+    <messageFlow id="_[MF1_UUID]" name="[NACHRICHT_KUNDE_AN_ORGANISATION]" sourceRef="_[K_TASK1_UUID]" targetRef="_[O_START_UUID]">
+      <extensionElements>
+        <adonis:connector>
+          <adonis:attribute name="DISPLAY_DENOMNIATION" type="BOOL" notebook="1" sourcelang="" novalue="0">
+            <adonis:value>true</adonis:value>
+            <adonis:metavalue/>
+          </adonis:attribute>
+          <adonis:attribute name="REPRESENTATION_HAS_PROCESS" type="ENUM" notebook="1" sourcelang="" novalue="0" lang-independent="v0">
+            <adonis:value>automatisch</adonis:value>
+            <adonis:metavalue/>
+          </adonis:attribute>
+        </adonis:connector>
+      </extensionElements>
+    </messageFlow>
+
+    <!-- Organisation → Kunde -->
+    <messageFlow id="_[MF2_UUID]" name="[NACHRICHT_ORGANISATION_AN_KUNDE]" sourceRef="_[O_TASK2_UUID]" targetRef="_[K_EMPFANG_UUID]">
+      <extensionElements>
+        <adonis:connector>
+          <adonis:attribute name="DISPLAY_DENOMNIATION" type="BOOL" notebook="1" sourcelang="" novalue="0">
+            <adonis:value>true</adonis:value>
+            <adonis:metavalue/>
+          </adonis:attribute>
+          <adonis:attribute name="REPRESENTATION_HAS_PROCESS" type="ENUM" notebook="1" sourcelang="" novalue="0" lang-independent="v0">
+            <adonis:value>automatisch</adonis:value>
+            <adonis:metavalue/>
+          </adonis:attribute>
+        </adonis:connector>
+      </extensionElements>
+    </messageFlow>
+  </collaboration>
+
+  <!-- ===== PROZESS: Kunde ===== -->
+  <process name="Kunde" id="process_[K_PROZESS_UUID]" isExecutable="false" isClosed="false" processType="None">
+    <laneSet id="laneSet_[K_LANESET_UUID]">
+      <lane name="[KUNDE_ROLLE]" id="_[K_LANE_UUID]">
+        <flowNodeRef>_[K_START_UUID]</flowNodeRef>
+        <flowNodeRef>_[K_TASK1_UUID]</flowNodeRef>
+        <flowNodeRef>_[K_EMPFANG_UUID]</flowNodeRef>
+        <flowNodeRef>_[K_ENDE_UUID]</flowNodeRef>
+      </lane>
+    </laneSet>
+
+    <startEvent name="[KUNDE_STARTEREIGNIS]" id="_[K_START_UUID]">
+      <outgoing>_[K_FLUSS1_UUID]</outgoing>
+    </startEvent>
+    <task name="[KUNDE_TASK1_NAME]" id="_[K_TASK1_UUID]" isForCompensation="false">
+      <documentation textFormat="text/plain">[KUNDE_TASK1_DOKUMENTATION]</documentation>
+      <incoming>_[K_FLUSS1_UUID]</incoming>
+      <outgoing>_[K_FLUSS2_UUID]</outgoing>
+    </task>
+    <intermediateCatchEvent name="[KUNDE_EMPFANGSEREIGNIS]" id="_[K_EMPFANG_UUID]">
+      <incoming>_[K_FLUSS2_UUID]</incoming>
+      <outgoing>_[K_FLUSS3_UUID]</outgoing>
+      <messageEventDefinition id="messageEventDefinition_[K_EMPFANG_UUID]"/>
+    </intermediateCatchEvent>
+    <endEvent name="[KUNDE_ENDEREIGNIS]" id="_[K_ENDE_UUID]">
+      <incoming>_[K_FLUSS3_UUID]</incoming>
+    </endEvent>
+
+    <sequenceFlow sourceRef="_[K_START_UUID]" targetRef="_[K_TASK1_UUID]" id="_[K_FLUSS1_UUID]"/>
+    <sequenceFlow sourceRef="_[K_TASK1_UUID]" targetRef="_[K_EMPFANG_UUID]" id="_[K_FLUSS2_UUID]"/>
+    <sequenceFlow sourceRef="_[K_EMPFANG_UUID]" targetRef="_[K_ENDE_UUID]" id="_[K_FLUSS3_UUID]"/>
+  </process>
+
+  <!-- ===== PROZESS: Organisation (je Rolle eine Lane) ===== -->
+  <process name="Organisation" id="process_[O_PROZESS_UUID]" isExecutable="false" isClosed="false" processType="None">
+    <laneSet id="laneSet_[O_LANESET_UUID]">
+      <lane name="[ORGANISATION_ROLLE]" id="_[O_LANE_UUID]">
+        <flowNodeRef>_[O_START_UUID]</flowNodeRef>
+        <flowNodeRef>_[O_TASK1_UUID]</flowNodeRef>
+        <flowNodeRef>_[O_TASK2_UUID]</flowNodeRef>
+        <flowNodeRef>_[O_ENDE_UUID]</flowNodeRef>
+      </lane>
+    </laneSet>
+
+    <startEvent name="[ORGANISATION_STARTEREIGNIS]" id="_[O_START_UUID]">
+      <outgoing>_[O_FLUSS1_UUID]</outgoing>
+      <messageEventDefinition id="messageEventDefinition_[O_START_UUID]"/>
+    </startEvent>
+    <task name="[ORGANISATION_TASK1_NAME]" id="_[O_TASK1_UUID]" isForCompensation="false">
+      <documentation textFormat="text/plain">[ORGANISATION_TASK1_DOKUMENTATION]</documentation>
+      <incoming>_[O_FLUSS1_UUID]</incoming>
+      <outgoing>_[O_FLUSS2_UUID]</outgoing>
+    </task>
+    <task name="[ORGANISATION_TASK2_NAME]" id="_[O_TASK2_UUID]" isForCompensation="false">
+      <documentation textFormat="text/plain">[ORGANISATION_TASK2_DOKUMENTATION]</documentation>
+      <incoming>_[O_FLUSS2_UUID]</incoming>
+      <outgoing>_[O_FLUSS3_UUID]</outgoing>
+    </task>
+    <endEvent name="[ORGANISATION_ENDEREIGNIS]" id="_[O_ENDE_UUID]">
+      <incoming>_[O_FLUSS3_UUID]</incoming>
+    </endEvent>
+
+    <sequenceFlow sourceRef="_[O_START_UUID]" targetRef="_[O_TASK1_UUID]" id="_[O_FLUSS1_UUID]"/>
+    <sequenceFlow sourceRef="_[O_TASK1_UUID]" targetRef="_[O_TASK2_UUID]" id="_[O_FLUSS2_UUID]"/>
+    <sequenceFlow sourceRef="_[O_TASK2_UUID]" targetRef="_[O_ENDE_UUID]" id="_[O_FLUSS3_UUID]"/>
+  </process>
+
+  <!-- ===== DIAGRAMM ===== -->
+  <bpmndi:BPMNDiagram id="BPMNDiagram_[DIAGRAMM_UUID]">
+    <bpmndi:BPMNPlane bpmnElement="Collaboration_[COLLAB_UUID]">
+
+      <!-- Pool Kunde: y=0, Mittellinie y=190 -->
+      <bpmndi:BPMNShape bpmnElement="_[K_POOL_UUID]" isHorizontal="true">
+        <omgdc:Bounds x="10" y="0" width="1830" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_[K_LANE_UUID]" isHorizontal="true">
+        <omgdc:Bounds x="40" y="0" width="1800" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_[K_START_UUID]">
+        <omgdc:Bounds x="120" y="172" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="88" y="213" width="100" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_[K_TASK1_UUID]">
+        <omgdc:Bounds x="220" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_[K_EMPFANG_UUID]">
+        <omgdc:Bounds x="658" y="172" width="36" height="36"/>
+        <!-- Beschriftung oberhalb, weil von unten die Nachricht ankommt -->
+        <bpmndi:BPMNLabel><omgdc:Bounds x="626" y="127" width="100" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_[K_ENDE_UUID]">
+        <omgdc:Bounds x="820" y="172" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="788" y="213" width="100" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="_[K_FLUSS1_UUID]">
+        <omgdi:waypoint x="156" y="190"/>
+        <omgdi:waypoint x="220" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_[K_FLUSS2_UUID]">
+        <omgdi:waypoint x="371" y="190"/>
+        <omgdi:waypoint x="658" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_[K_FLUSS3_UUID]">
+        <omgdi:waypoint x="694" y="190"/>
+        <omgdi:waypoint x="820" y="190"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- Pool Organisation: y=390, Mittellinie y=580 -->
+      <bpmndi:BPMNShape bpmnElement="_[O_POOL_UUID]" isHorizontal="true">
+        <omgdc:Bounds x="10" y="390" width="1830" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_[O_LANE_UUID]" isHorizontal="true">
+        <omgdc:Bounds x="40" y="390" width="1800" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_[O_START_UUID]">
+        <omgdc:Bounds x="278" y="562" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="246" y="603" width="100" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_[O_TASK1_UUID]">
+        <omgdc:Bounds x="380" y="542" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_[O_TASK2_UUID]">
+        <omgdc:Bounds x="600" y="542" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_[O_ENDE_UUID]">
+        <omgdc:Bounds x="820" y="562" width="36" height="36"/>
+        <bpmndi:BPMNLabel><omgdc:Bounds x="788" y="603" width="100" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="_[O_FLUSS1_UUID]">
+        <omgdi:waypoint x="314" y="580"/>
+        <omgdi:waypoint x="380" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_[O_FLUSS2_UUID]">
+        <omgdi:waypoint x="531" y="580"/>
+        <omgdi:waypoint x="600" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_[O_FLUSS3_UUID]">
+        <omgdi:waypoint x="751" y="580"/>
+        <omgdi:waypoint x="820" y="580"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- Nachrichtenflüsse, senkrecht -->
+      <bpmndi:BPMNEdge bpmnElement="_[MF1_UUID]">
+        <omgdi:waypoint x="296" y="228"/>
+        <omgdi:waypoint x="296" y="562"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_[MF2_UUID]">
+        <omgdi:waypoint x="676" y="542"/>
+        <omgdi:waypoint x="676" y="208"/>
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

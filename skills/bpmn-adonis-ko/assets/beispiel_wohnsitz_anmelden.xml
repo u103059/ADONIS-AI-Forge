@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:adonis="http://www.boc-group.com"
+             xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             id="definition__7d1f3a20-5b6c-4d7e-8f90-a1b2c3d4e500"
+             typeLanguage="http://www.w3.org/2001/XMLSchema"
+             xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL http://www.omg.org/spec/BPMN/2.0/20100501/BPMN20.xsd"
+             targetNamespace="http://www.boc-group.com">
+
+  <!-- Pools: Kunde (oben, 1 Lane), Organisation (unten, 2 Lanes) -->
+  <collaboration id="Collaboration_7d1f3a20-5b6c-4d7e-8f90-a1b2c3d4e501"
+                 name="Wohnsitz anmelden"
+                 isClosed="false">
+    <participant processRef="process_b0000002-5b6c-4d7e-8f90-a1b2c3d4e501"
+                 name="Kunde"
+                 id="_a0000002-5b6c-4d7e-8f90-a1b2c3d4e501"/>
+    <participant processRef="process_b0000002-5b6c-4d7e-8f90-a1b2c3d4e502"
+                 name="Organisation"
+                 id="_a0000002-5b6c-4d7e-8f90-a1b2c3d4e502"/>
+
+    <!-- Kunde → Organisation: Anmeldeunterlagen -->
+    <messageFlow id="_f3000002-5b6c-4d7e-8f90-a1b2c3d4e501"
+                 name="Meldeschein, Wohnungsgeberbestätigung und Ausweisdokument"
+                 sourceRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e506"
+                 targetRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e501">
+      <extensionElements>
+        <adonis:connector>
+          <adonis:attribute name="DISPLAY_DENOMNIATION" type="BOOL" notebook="1" sourcelang="" novalue="0">
+            <adonis:value>true</adonis:value>
+            <adonis:metavalue/>
+          </adonis:attribute>
+          <adonis:attribute name="REPRESENTATION_HAS_PROCESS" type="ENUM" notebook="1" sourcelang="" novalue="0" lang-independent="v0">
+            <adonis:value>automatisch</adonis:value>
+            <adonis:metavalue/>
+          </adonis:attribute>
+        </adonis:connector>
+      </extensionElements>
+    </messageFlow>
+
+    <!-- Organisation → Kunde: Meldebestätigung -->
+    <messageFlow id="_f3000002-5b6c-4d7e-8f90-a1b2c3d4e502"
+                 name="Meldebestätigung und Ausweisdokument"
+                 sourceRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e510"
+                 targetRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e507">
+      <extensionElements>
+        <adonis:connector>
+          <adonis:attribute name="DISPLAY_DENOMNIATION" type="BOOL" notebook="1" sourcelang="" novalue="0">
+            <adonis:value>true</adonis:value>
+            <adonis:metavalue/>
+          </adonis:attribute>
+          <adonis:attribute name="REPRESENTATION_HAS_PROCESS" type="ENUM" notebook="1" sourcelang="" novalue="0" lang-independent="v0">
+            <adonis:value>automatisch</adonis:value>
+            <adonis:metavalue/>
+          </adonis:attribute>
+        </adonis:connector>
+      </extensionElements>
+    </messageFlow>
+  </collaboration>
+
+  <!-- ===== PROZESS: Kunde ===== -->
+  <process name="Kunde" id="process_b0000002-5b6c-4d7e-8f90-a1b2c3d4e501" isExecutable="false" isClosed="false" processType="None">
+    <laneSet id="laneSet_c0000002-5b6c-4d7e-8f90-a1b2c3d4e501">
+      <lane name="Einwohner" id="_d0000002-5b6c-4d7e-8f90-a1b2c3d4e501">
+        <flowNodeRef>_e1000002-5b6c-4d7e-8f90-a1b2c3d4e501</flowNodeRef>
+        <flowNodeRef>_e1000002-5b6c-4d7e-8f90-a1b2c3d4e502</flowNodeRef>
+        <flowNodeRef>_e1000002-5b6c-4d7e-8f90-a1b2c3d4e503</flowNodeRef>
+        <flowNodeRef>_e1000002-5b6c-4d7e-8f90-a1b2c3d4e504</flowNodeRef>
+        <flowNodeRef>_e1000002-5b6c-4d7e-8f90-a1b2c3d4e505</flowNodeRef>
+        <flowNodeRef>_e1000002-5b6c-4d7e-8f90-a1b2c3d4e506</flowNodeRef>
+        <flowNodeRef>_e1000002-5b6c-4d7e-8f90-a1b2c3d4e507</flowNodeRef>
+        <flowNodeRef>_e1000002-5b6c-4d7e-8f90-a1b2c3d4e508</flowNodeRef>
+        <flowNodeRef>_e1000002-5b6c-4d7e-8f90-a1b2c3d4e509</flowNodeRef>
+      </lane>
+    </laneSet>
+
+    <startEvent name="Neue Wohnung bezogen" id="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e501">
+      <outgoing>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e501</outgoing>
+    </startEvent>
+
+    <task name="Wohnungsgeberbestätigung einholen" id="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e502" isForCompensation="false">
+      <documentation textFormat="text/plain">Der Einwohner holt beim Wohnungsgeber die Bestätigung des Wohnungsgebers ein, die bei der Anmeldung der Meldebehörde vorzulegen ist. Ergebnis ist die vorliegende Wohnungsgeberbestätigung.</documentation>
+      <incoming>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e501</incoming>
+      <outgoing>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e502</outgoing>
+    </task>
+
+    <task name="Erläuterungen zum Meldeschein lesen" id="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e503" isForCompensation="false">
+      <documentation textFormat="text/plain">Der Einwohner liest die Erläuterungen für das Ausfüllen des Meldescheins sowie die datenschutzrechtlichen Hinweise zu den Widerspruchsrechten und die Belehrung zu § 202a StGB. Ergebnis ist die Kenntnis der Ausfüllhinweise und der Widerspruchsmöglichkeiten.</documentation>
+      <incoming>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e502</incoming>
+      <outgoing>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e503</outgoing>
+    </task>
+
+    <task name="Meldeschein ausfüllen" id="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e504" isForCompensation="false">
+      <documentation textFormat="text/plain">Der Einwohner füllt den Meldeschein wahrheitsgemäß und lückenlos in deutlicher Schrift aus: Tag des Einzugs, neue und bisherige Wohnung, bei weiteren Wohnungen im Bundesgebiet die Angaben zur Hauptwohnung, Familienname und Vornamen, Geschlecht, Geburtsdatum und Geburtsort, Familienstand, Religion, Staatsangehörigkeit(en) sowie die Angaben zum Personalausweis, Pass oder Passersatz. Pro meldepflichtiger Person wird ein Meldeschein verwendet; Familienangehörige können einen gemeinsamen Meldeschein nutzen. Ergebnis ist der ausgefüllte Meldeschein.</documentation>
+      <incoming>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e503</incoming>
+      <outgoing>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e504</outgoing>
+    </task>
+
+    <task name="Meldeschein unterschreiben" id="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e505" isForCompensation="false">
+      <documentation textFormat="text/plain">Der Einwohner ergänzt Ort und Datum und unterschreibt den Meldeschein als Meldepflichtiger. Ergebnis ist der unterschriebene Meldeschein.</documentation>
+      <incoming>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e504</incoming>
+      <outgoing>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e505</outgoing>
+    </task>
+
+    <task name="Anmeldeunterlagen vorlegen" id="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e506" isForCompensation="false">
+      <documentation textFormat="text/plain">Der Einwohner legt der Meldebehörde innerhalb von zwei Wochen nach dem Einzug den unterschriebenen Meldeschein, die Wohnungsgeberbestätigung und ein gültiges Ausweisdokument vor (Nachricht: Meldeschein, Wohnungsgeberbestätigung und Ausweisdokument). Auf Verlangen sind weitere Unterlagen zum Nachweis der Angaben vorzulegen. Ergebnis ist die Übermittlung der Anmeldeunterlagen an die Organisation.</documentation>
+      <incoming>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e505</incoming>
+      <outgoing>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e506</outgoing>
+    </task>
+
+    <intermediateCatchEvent name="Meldebestätigung erhalten" id="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e507">
+      <incoming>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e506</incoming>
+      <outgoing>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e507</outgoing>
+      <messageEventDefinition id="messageEventDefinition_e1000002-5b6c-4d7e-8f90-a1b2c3d4e507"/>
+    </intermediateCatchEvent>
+
+    <task name="Meldebestätigung prüfen" id="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e508" isForCompensation="false">
+      <documentation textFormat="text/plain">Der Einwohner kontrolliert die erhaltene Meldebestätigung auf Richtigkeit der eingetragenen Angaben und nimmt das zurückgegebene Ausweisdokument entgegen. Ergebnis ist die bestätigte Anmeldung der neuen Wohnung.</documentation>
+      <incoming>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e507</incoming>
+      <outgoing>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e508</outgoing>
+    </task>
+
+    <endEvent name="Wohnsitz angemeldet" id="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e509">
+      <incoming>_f1000002-5b6c-4d7e-8f90-a1b2c3d4e508</incoming>
+    </endEvent>
+
+    <sequenceFlow sourceRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e501" targetRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e502" id="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e501"/>
+    <sequenceFlow sourceRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e502" targetRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e503" id="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e502"/>
+    <sequenceFlow sourceRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e503" targetRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e504" id="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e503"/>
+    <sequenceFlow sourceRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e504" targetRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e505" id="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e504"/>
+    <sequenceFlow sourceRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e505" targetRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e506" id="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e505"/>
+    <sequenceFlow sourceRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e506" targetRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e507" id="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e506"/>
+    <sequenceFlow sourceRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e507" targetRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e508" id="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e507"/>
+    <sequenceFlow sourceRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e508" targetRef="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e509" id="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e508"/>
+  </process>
+
+  <!-- ===== PROZESS: Organisation ===== -->
+  <process name="Organisation" id="process_b0000002-5b6c-4d7e-8f90-a1b2c3d4e502" isExecutable="false" isClosed="false" processType="None">
+    <laneSet id="laneSet_c0000002-5b6c-4d7e-8f90-a1b2c3d4e502">
+      <lane name="Bürgerbüro" id="_d0000002-5b6c-4d7e-8f90-a1b2c3d4e502">
+        <flowNodeRef>_e2000002-5b6c-4d7e-8f90-a1b2c3d4e501</flowNodeRef>
+        <flowNodeRef>_e2000002-5b6c-4d7e-8f90-a1b2c3d4e502</flowNodeRef>
+        <flowNodeRef>_e2000002-5b6c-4d7e-8f90-a1b2c3d4e503</flowNodeRef>
+        <flowNodeRef>_e2000002-5b6c-4d7e-8f90-a1b2c3d4e509</flowNodeRef>
+        <flowNodeRef>_e2000002-5b6c-4d7e-8f90-a1b2c3d4e510</flowNodeRef>
+        <flowNodeRef>_e2000002-5b6c-4d7e-8f90-a1b2c3d4e511</flowNodeRef>
+      </lane>
+      <lane name="Sachbearbeitung Meldewesen" id="_d0000002-5b6c-4d7e-8f90-a1b2c3d4e503">
+        <flowNodeRef>_e2000002-5b6c-4d7e-8f90-a1b2c3d4e504</flowNodeRef>
+        <flowNodeRef>_e2000002-5b6c-4d7e-8f90-a1b2c3d4e505</flowNodeRef>
+        <flowNodeRef>_e2000002-5b6c-4d7e-8f90-a1b2c3d4e506</flowNodeRef>
+        <flowNodeRef>_e2000002-5b6c-4d7e-8f90-a1b2c3d4e507</flowNodeRef>
+        <flowNodeRef>_e2000002-5b6c-4d7e-8f90-a1b2c3d4e508</flowNodeRef>
+      </lane>
+    </laneSet>
+
+    <startEvent name="Anmeldeunterlagen vorgelegt" id="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e501">
+      <outgoing>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e501</outgoing>
+      <messageEventDefinition id="messageEventDefinition_e2000002-5b6c-4d7e-8f90-a1b2c3d4e501"/>
+    </startEvent>
+
+    <task name="Eingangsstempel anbringen" id="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e502" isForCompensation="false">
+      <documentation textFormat="text/plain">Das Bürgerbüro nimmt Meldeschein, Wohnungsgeberbestätigung und Ausweisdokument entgegen und bringt den Eingangsstempel mit dem Eingangsdatum auf dem Meldeschein an. Ergebnis ist der Nachweis des fristgerechten Eingangs der Anmeldung.</documentation>
+      <incoming>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e501</incoming>
+      <outgoing>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e502</outgoing>
+    </task>
+
+    <task name="Meldeschein und Nachweise prüfen" id="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e503" isForCompensation="false">
+      <documentation textFormat="text/plain">Das Bürgerbüro prüft, ob der Meldeschein wahrheitsgemäß, lückenlos und unterschrieben ausgefüllt ist, gleicht die Angaben mit dem vorgelegten Ausweisdokument ab und prüft die Wohnungsgeberbestätigung. Ergebnis ist der geprüfte Meldeschein mit vollständigen Nachweisen.</documentation>
+      <incoming>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e502</incoming>
+      <outgoing>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e503</outgoing>
+    </task>
+
+    <intermediateThrowEvent name="Meldeschein geprüft" id="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e504">
+      <incoming>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e503</incoming>
+      <outgoing>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e504</outgoing>
+    </intermediateThrowEvent>
+
+    <task name="Amtliche Angaben ergänzen" id="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e505" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Sachbearbeitung trägt die Gemeindekennzahl und die amtlichen Vermerke im Meldeschein ein; diese Felder werden nicht vom Meldepflichtigen ausgefüllt. Ergebnis ist der um die amtlichen Angaben ergänzte Meldeschein.</documentation>
+      <incoming>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e504</incoming>
+      <outgoing>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e505</outgoing>
+    </task>
+
+    <task name="Meldedaten im Melderegister erfassen" id="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e506" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Sachbearbeitung erfasst die Daten der gemeldeten Personen sowie die neue und die bisherige Wohnung im Melderegister. Ergebnis ist der aktualisierte Melderegistereintrag.</documentation>
+      <incoming>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e505</incoming>
+      <outgoing>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e506</outgoing>
+    </task>
+
+    <task name="Hauptwohnung feststellen" id="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e507" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Sachbearbeitung stellt anhand der Angaben im Meldeschein zu weiteren Wohnungen im Bundesgebiet fest, welche Wohnung die Hauptwohnung und welche eine Nebenwohnung ist (Maßgeblich ist die vorwiegend benutzte Wohnung). Ergebnis ist die festgestellte Wohnungsart der neuen Wohnung.</documentation>
+      <incoming>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e506</incoming>
+      <outgoing>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e507</outgoing>
+    </task>
+
+    <task name="Meldebestätigung erstellen" id="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e508" isForCompensation="false">
+      <documentation textFormat="text/plain">Die Sachbearbeitung erstellt auf Basis des Melderegistereintrags die Meldebestätigung über die Anmeldung der neuen Wohnung. Ergebnis ist die erstellte Meldebestätigung.</documentation>
+      <incoming>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e507</incoming>
+      <outgoing>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e508</outgoing>
+    </task>
+
+    <intermediateThrowEvent name="Meldebestätigung erstellt" id="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e509">
+      <incoming>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e508</incoming>
+      <outgoing>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e509</outgoing>
+    </intermediateThrowEvent>
+
+    <task name="Meldebestätigung aushändigen" id="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e510" isForCompensation="false">
+      <documentation textFormat="text/plain">Das Bürgerbüro händigt dem Einwohner die Meldebestätigung aus und gibt das Ausweisdokument zurück (Nachricht: Meldebestätigung und Ausweisdokument). Ergebnis ist die Übergabe der Meldebestätigung an den Einwohner.</documentation>
+      <incoming>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e509</incoming>
+      <outgoing>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e510</outgoing>
+    </task>
+
+    <endEvent name="Anmeldung abgeschlossen" id="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e511">
+      <incoming>_f2000002-5b6c-4d7e-8f90-a1b2c3d4e510</incoming>
+    </endEvent>
+
+    <sequenceFlow sourceRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e501" targetRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e502" id="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e501"/>
+    <sequenceFlow sourceRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e502" targetRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e503" id="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e502"/>
+    <sequenceFlow sourceRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e503" targetRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e504" id="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e503"/>
+    <sequenceFlow sourceRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e504" targetRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e505" id="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e504"/>
+    <sequenceFlow sourceRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e505" targetRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e506" id="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e505"/>
+    <sequenceFlow sourceRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e506" targetRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e507" id="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e506"/>
+    <sequenceFlow sourceRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e507" targetRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e508" id="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e507"/>
+    <sequenceFlow sourceRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e508" targetRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e509" id="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e508"/>
+    <sequenceFlow sourceRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e509" targetRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e510" id="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e509"/>
+    <sequenceFlow sourceRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e510" targetRef="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e511" id="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e510"/>
+  </process>
+
+  <!-- Pool-Breite 2960 statt 1830, da die Pools mehr Schritte enthalten und zeitlich versetzt ablaufen -->
+  <bpmndi:BPMNDiagram id="BPMNDiagram_7d1f3a20-5b6c-4d7e-8f90-a1b2c3d4e502">
+    <bpmndi:BPMNPlane bpmnElement="Collaboration_7d1f3a20-5b6c-4d7e-8f90-a1b2c3d4e501">
+
+      <!-- ===== POOL: Kunde (y=0) ===== -->
+      <bpmndi:BPMNShape bpmnElement="_a0000002-5b6c-4d7e-8f90-a1b2c3d4e501" isHorizontal="true">
+        <omgdc:Bounds x="10" y="0" width="2960" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_d0000002-5b6c-4d7e-8f90-a1b2c3d4e501" isHorizontal="true">
+        <omgdc:Bounds x="40" y="0" width="2930" height="380"/>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape bpmnElement="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e501">
+        <omgdc:Bounds x="120" y="172" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="88" y="213" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e502">
+        <omgdc:Bounds x="220" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e503">
+        <omgdc:Bounds x="440" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e504">
+        <omgdc:Bounds x="660" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e505">
+        <omgdc:Bounds x="880" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e506">
+        <omgdc:Bounds x="1100" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e507">
+        <omgdc:Bounds x="2518" y="172" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2486" y="127" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e508">
+        <omgdc:Bounds x="2620" y="152" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e1000002-5b6c-4d7e-8f90-a1b2c3d4e509">
+        <omgdc:Bounds x="2840" y="172" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2808" y="213" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge bpmnElement="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e501">
+        <omgdi:waypoint x="156" y="190"/>
+        <omgdi:waypoint x="220" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e502">
+        <omgdi:waypoint x="371" y="190"/>
+        <omgdi:waypoint x="440" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e503">
+        <omgdi:waypoint x="591" y="190"/>
+        <omgdi:waypoint x="660" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e504">
+        <omgdi:waypoint x="811" y="190"/>
+        <omgdi:waypoint x="880" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e505">
+        <omgdi:waypoint x="1031" y="190"/>
+        <omgdi:waypoint x="1100" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e506">
+        <omgdi:waypoint x="1251" y="190"/>
+        <omgdi:waypoint x="2518" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e507">
+        <omgdi:waypoint x="2554" y="190"/>
+        <omgdi:waypoint x="2620" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f1000002-5b6c-4d7e-8f90-a1b2c3d4e508">
+        <omgdi:waypoint x="2771" y="190"/>
+        <omgdi:waypoint x="2840" y="190"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- ===== POOL: Organisation (y=390, 2 Lanes a 190) ===== -->
+      <bpmndi:BPMNShape bpmnElement="_a0000002-5b6c-4d7e-8f90-a1b2c3d4e502" isHorizontal="true">
+        <omgdc:Bounds x="10" y="390" width="2960" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_d0000002-5b6c-4d7e-8f90-a1b2c3d4e502" isHorizontal="true">
+        <omgdc:Bounds x="40" y="390" width="2930" height="190"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_d0000002-5b6c-4d7e-8f90-a1b2c3d4e503" isHorizontal="true">
+        <omgdc:Bounds x="40" y="580" width="2930" height="190"/>
+      </bpmndi:BPMNShape>
+
+      <!-- Lane Bürgerbüro (Mitte y=485) -->
+      <bpmndi:BPMNShape bpmnElement="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e501">
+        <omgdc:Bounds x="1158" y="467" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1126" y="508" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e502">
+        <omgdc:Bounds x="1260" y="447" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e503">
+        <omgdc:Bounds x="1480" y="447" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e509">
+        <omgdc:Bounds x="2358" y="467" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2326" y="422" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e510">
+        <omgdc:Bounds x="2460" y="447" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e511">
+        <omgdc:Bounds x="2680" y="467" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2648" y="508" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- Lane Sachbearbeitung Meldewesen (Mitte y=675) -->
+      <bpmndi:BPMNShape bpmnElement="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e504">
+        <omgdc:Bounds x="1538" y="657" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1506" y="698" width="100" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e505">
+        <omgdc:Bounds x="1640" y="637" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e506">
+        <omgdc:Bounds x="1860" y="637" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e507">
+        <omgdc:Bounds x="2080" y="637" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_e2000002-5b6c-4d7e-8f90-a1b2c3d4e508">
+        <omgdc:Bounds x="2300" y="637" width="151" height="76"/>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge bpmnElement="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e501">
+        <omgdi:waypoint x="1194" y="485"/>
+        <omgdi:waypoint x="1260" y="485"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e502">
+        <omgdi:waypoint x="1411" y="485"/>
+        <omgdi:waypoint x="1480" y="485"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e503">
+        <omgdi:waypoint x="1556" y="523"/>
+        <omgdi:waypoint x="1556" y="657"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e504">
+        <omgdi:waypoint x="1574" y="675"/>
+        <omgdi:waypoint x="1640" y="675"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e505">
+        <omgdi:waypoint x="1791" y="675"/>
+        <omgdi:waypoint x="1860" y="675"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e506">
+        <omgdi:waypoint x="2011" y="675"/>
+        <omgdi:waypoint x="2080" y="675"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e507">
+        <omgdi:waypoint x="2231" y="675"/>
+        <omgdi:waypoint x="2300" y="675"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e508">
+        <omgdi:waypoint x="2376" y="637"/>
+        <omgdi:waypoint x="2376" y="503"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e509">
+        <omgdi:waypoint x="2394" y="485"/>
+        <omgdi:waypoint x="2460" y="485"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f2000002-5b6c-4d7e-8f90-a1b2c3d4e510">
+        <omgdi:waypoint x="2611" y="485"/>
+        <omgdi:waypoint x="2680" y="485"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- ===== MESSAGE FLOWS ===== -->
+      <bpmndi:BPMNEdge bpmnElement="_f3000002-5b6c-4d7e-8f90-a1b2c3d4e501">
+        <omgdi:waypoint x="1176" y="228"/>
+        <omgdi:waypoint x="1176" y="467"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_f3000002-5b6c-4d7e-8f90-a1b2c3d4e502">
+        <omgdi:waypoint x="2536" y="447"/>
+        <omgdi:waypoint x="2536" y="208"/>
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+
+</definitions>
